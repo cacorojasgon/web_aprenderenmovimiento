@@ -63,6 +63,11 @@ recuerda en el navegador y también se puede abrir el sitio con `?lang=en`.
 - Para otro idioma: crear `src/i18n/<código>.json` y sumarlo a `DICCIONARIOS` y `NOMBRES` en el script del selector
   y al menú `#idioma-menu` de `src/index.html`.
 
+## Auditorías
+
+Las revisiones de seguridad, UX/UI y accesibilidad, con sus hallazgos, correcciones y riesgos aceptados, se
+registran en [`docs/auditorias.md`](docs/auditorias.md). Agregar una entrada fechada en cada nueva auditoría.
+
 ## Build y pruebas locales
 
 Requiere Node 22.
