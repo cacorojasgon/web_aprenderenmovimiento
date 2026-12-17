@@ -27,6 +27,8 @@ export async function POST(request) {
   if (!kvConfigurado()) return json(503, { error: 'Registro no disponible.' });
   try {
     if (!(await limitar('registro', ipCliente(request), 60, 600))) return json(429, { error: 'Demasiadas solicitudes.' });
+    // Tope global: son eventos no esenciales y no deben poder inflar el registro desde muchas conexiones.
+    if (!(await limitar('registro', 'global', 600, 600))) return json(429, { error: 'Demasiadas solicitudes.' });
     await comando('LPUSH', CLAVE_EVENTOS, JSON.stringify({ t: new Date().toISOString(), ...evento }));
   } catch {
     console.error('registro: fallo de almacenamiento');

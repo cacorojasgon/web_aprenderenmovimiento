@@ -57,7 +57,7 @@ export async function POST(request) {
   let reg, pdf;
   try {
     if (!(await limitar('licencia-correo', ipCliente(request), 10, 3600))) return json(429, { error: 'Demasiadas solicitudes. Espera un rato antes de volver a intentarlo.' });
-    if (!(await limitar('licencia-correo-id', datos.id, 3, 86400))) return json(429, { error: 'Ya enviamos esta licencia varias veces hoy. Revisa tu bandeja de entrada y la carpeta de spam.' });
+    if (!(await limitar('licencia-correo-id', datos.id, 3, 86400))) return json(429, { error: 'Ya enviamos esta copia firmada varias veces hoy. Revisa tu bandeja de entrada y la carpeta de spam.' });
     reg = await leerLicencia(datos.id);
     if (!reg) return json(404, { error: 'No encontramos esta copia firmada.' });
     pdf = await pdfDe(reg);
