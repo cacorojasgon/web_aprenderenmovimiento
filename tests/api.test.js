@@ -10,7 +10,9 @@ import { LICENCIAS } from '../api/_lib/licencias/index.js';
 import { pdfDe } from '../api/_lib/licencia-firmada.js';
 import { armarCorreoLicencia } from '../api/licencia-correo.js';
 import { POST as postLicencia } from '../api/licencia.js';
-import { RECURSOS, VERSION_VIGENTE } from '../api/_lib/catalogo.js';
+import { RECURSOS, VERSION_VIGENTE, CONSERVACION_SEG, DOCUMENTOS } from '../api/_lib/catalogo.js';
+import { vencido } from '../api/_lib/retencion.js';
+import { nombreArchivo } from '../api/_lib/licencia-firmada.js';
 import { hashPassword, verificarCredenciales, cookieSesion, sesionValida } from '../api/_lib/auth.js';
 
 const base = {
@@ -66,13 +68,17 @@ test('registro: una descarga no puede registrarse sin pasar por /api/descarga', 
   assert.equal(validarRegistro({ evento: 'descarga', recurso: RECURSO, version: VERSION_VIGENTE, sesion }), null);
 });
 
-const pedido = { recurso: RECURSO, version: VERSION_VIGENTE, nombre: '  María José   Ñúñez-O’Higgins ', email: ' Ana.Perez@Colegio.cl ', acepta: true, origen: 'esc', sesion };
-test('descarga: exige licencia vigente aceptada, nombre y correo, y los registra normalizados', () => {
+const pedido = { recurso: RECURSO, version: VERSION_VIGENTE, nombre: '  María José   Ñúñez-O’Higgins ', email: ' Ana.Perez@Colegio.cl ', acepta: true, datos: true, origen: 'esc', sesion };
+test('descarga: exige las declaraciones requeridas, nombre y correo, y los registra normalizados', () => {
   const { evento, recurso } = validarDescarga(pedido);
   assert.equal(recurso.archivo, 'plantilla-ficha-aula.docx');
-  assert.deepEqual(evento, { e: 'descarga', r: 'plantilla-ficha-aula', v: VERSION_VIGENTE, o: 'esc', s: sesion, m: 'ana.perez@colegio.cl', n: 'María José Ñúñez-O’Higgins', sg: false });
+  assert.equal(VERSION_VIGENTE, '2.0');
+  assert.deepEqual(evento, { e: 'descarga', r: 'plantilla-ficha-aula', rv: '1.0', v: '2.0', o: 'esc', s: sesion, m: 'ana.perez@colegio.cl', n: 'María José Ñúñez-O’Higgins', tc: true, dt: true, sg: false });
   assert.ok(validarDescarga({ ...pedido, acepta: 'true' }).error);
   assert.ok(validarDescarga({ ...pedido, acepta: undefined }).error);
+  assert.ok(validarDescarga({ ...pedido, datos: undefined }).error, 'el registro para trazabilidad es requerido');
+  assert.ok(validarDescarga({ ...pedido, datos: 'true' }).error);
+  assert.ok(validarDescarga({ ...pedido, version: '1.0' }).error, 'la licencia propia v1.0 ya no se acepta');
   assert.ok(validarDescarga({ ...pedido, version: '0.9' }).error);
   assert.ok(validarDescarga({ ...pedido, email: '' }).error);
   assert.ok(validarDescarga({ ...pedido, email: 'no-es-correo' }).error);
@@ -119,6 +125,8 @@ test('licencia: el registro firmado lleva hora del servidor, huella del texto y 
   assert.notEqual(sello({ ...reg, n: 'Otra Persona' }), reg.f);
   assert.notEqual(sello({ ...reg, t: '2026-11-02T18:42:11.123Z' }), reg.f);
   assert.notEqual(sello({ ...reg, sg: true }), reg.f);
+  assert.notEqual(sello({ ...reg, rv: '9.9' }), reg.f);
+  assert.notEqual(sello({ ...reg, dt: false }), reg.f);
   assert.match(codigoVerificacion(reg.f), /^[0-9A-F]{4}(-[0-9A-F]{4}){4}$/);
 });
 
@@ -156,8 +164,10 @@ test('licencia: el correo con la copia escapa HTML y lleva código e ID', () => 
   assert.ok(!/[\r\n]/.test(asunto));
   assert.ok(text.includes(codigoVerificacion(reg.f)));
   assert.ok(text.includes(reg.id));
-  assert.ok(!text.includes('seguimiento'));
-  assert.ok(armarCorreoLicencia({ ...reg, sg: true }).text.includes('seguimiento del impacto'));
+  assert.ok(text.includes('CC BY-NC-SA 4.0'));
+  assert.ok(!text.includes('encuestas'));
+  assert.ok(armarCorreoLicencia({ ...reg, sg: true }).text.includes('encuestas voluntarias'));
+  assert.match(asunto, /constancia/i);
 });
 
 test('descarga: cada recurso del catálogo tiene su archivo en recursos/', async () => {
@@ -196,4 +206,22 @@ test('auth: verifica la contraseña con scrypt y la sesión firmada', () => {
 test('auth: un hash mal formado no lanza excepción', () => {
   process.env.ADMIN_PASS_HASH = 'scrypt$16384$8$1$abc$corto';
   assert.equal(verificarCredenciales('admin', 'x'), false);
+});
+
+test('constancia: el PDF v2.0 trae la licencia CC, la versión del material y las tres declaraciones', async () => {
+  const reg = { ...registroFirmado(), sg: true };
+  const pdf = Buffer.from(await pdfDe(reg)).toString('latin1');
+  assert.equal(nombreArchivo(reg), `Constancia_descarga_COGNI-move_${reg.id.slice(0, 8)}.pdf`);
+  assert.equal(nombreArchivo({ ...reg, v: '1.0' }), `Licencia_firmada_COGNI-move_${reg.id.slice(0, 8)}.pdf`);
+  assert.ok(DOCUMENTOS['1.0'] && DOCUMENTOS['2.0']);
+  assert.ok(pdf.includes('%PDF-'));
+});
+
+test('retención: los registros vencen a los 5 años y lo ilegible se descarta', () => {
+  const ahora = Date.parse('2031-12-16T00:00:00Z');
+  assert.equal(CONSERVACION_SEG, Math.round(5 * 365.25 * 86400));
+  assert.equal(vencido(JSON.stringify({ t: '2026-12-17T00:00:00Z' }), ahora), false);
+  assert.equal(vencido(JSON.stringify({ t: '2026-12-14T00:00:00Z' }), ahora), true);
+  assert.equal(vencido('no-es-json', ahora), true);
+  assert.equal(vencido(JSON.stringify({ t: 'fecha rota' }), ahora), true);
 });

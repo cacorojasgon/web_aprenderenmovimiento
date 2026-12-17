@@ -27,7 +27,7 @@
   <header class="barra">
     <div>
       <p class="eyebrow">Cognición en Movimiento · Panel interno</p>
-      <h1>Descargas y licencias</h1>
+      <h1>Descargas y constancias</h1>
     </div>
     <div class="acciones">
       <span id="actualizado" class="muted"></span>
@@ -53,7 +53,7 @@
       <label>Recurso<select id="f-recurso"><option value="">Todos los recursos</option></select></label>
       <label>Seguimiento<select id="f-seguimiento">
           <option value="">Todas las firmas</option>
-          <option value="si">Autorizan contacto</option>
+          <option value="si">Autorizan contacto (impacto)</option>
           <option value="no">No autorizan contacto</option>
         </select></label>
       <div class="vistas" role="tablist" aria-label="Vista">
@@ -64,10 +64,10 @@
 
     <section id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen">
       <div class="kpis">
-        <div class="kpi kpi-hero"><p class="kpi-label">Descargas con licencia aceptada</p><p class="kpi-valor" id="k-descargas">0</p><p class="kpi-nota" id="k-descargas-nota"></p></div>
+        <div class="kpi kpi-hero"><p class="kpi-label">Descargas registradas</p><p class="kpi-valor" id="k-descargas">0</p><p class="kpi-nota" id="k-descargas-nota"></p></div>
         <div class="kpi"><p class="kpi-label">Personas que descargaron</p><p class="kpi-valor" id="k-correos">0</p><p class="kpi-nota" id="k-correos-nota">Correos únicos</p></div>
-        <div class="kpi"><p class="kpi-label">Autorizan seguimiento</p><p class="kpi-valor" id="k-seguimiento">0</p><p class="kpi-nota" id="k-seguimiento-nota">Personas que aceptan ser contactadas</p></div>
-        <div class="kpi"><p class="kpi-label">Copias de la licencia guardadas</p><p class="kpi-valor" id="k-copias">0</p><p class="kpi-nota">PDF o texto desde la ventana de descarga</p></div>
+        <div class="kpi"><p class="kpi-label">Autorizan contacto para medir impacto</p><p class="kpi-valor" id="k-seguimiento">0</p><p class="kpi-nota" id="k-seguimiento-nota">Personas que aceptan ser contactadas</p></div>
+        <div class="kpi"><p class="kpi-label">Copias de los términos guardadas</p><p class="kpi-valor" id="k-copias">0</p><p class="kpi-nota">PDF o texto desde la ventana de descarga</p></div>
         <div class="kpi"><p class="kpi-label">Recursos descargados</p><p class="kpi-valor" id="k-recursos">0</p><p class="kpi-nota" id="k-recursos-nota"></p></div>
       </div>
 
@@ -98,13 +98,23 @@
         <section class="card"><h2>Por sección de origen</h2><div class="tabla-wrap"><table id="t-origen"></table></div></section>
       </div>
       <section class="card">
-        <div class="card-cab"><h2>Registro de aceptaciones</h2><p class="muted" id="t-eventos-nota"></p></div>
+        <div class="card-cab"><h2>Registro de descargas</h2><p class="muted" id="t-eventos-nota"></p></div>
         <div class="tabla-wrap"><table id="t-eventos"></table></div>
         <div class="paginacion">
           <button type="button" class="btn" id="pag-ant">Anterior</button>
           <span id="pag-info" class="muted"></span>
           <button type="button" class="btn" id="pag-sig">Siguiente</button>
         </div>
+      </section>
+      <section class="card" aria-labelledby="supr-titulo">
+        <div class="card-cab"><h2 id="supr-titulo">Supresión de datos personales</h2><p class="muted" id="supr-conservacion"></p></div>
+        <p class="muted">Atiende una solicitud de supresión o revocación: borra todas las descargas y constancias firmadas asociadas a un correo. No se puede deshacer y no afecta los derechos de la licencia CC de esa persona.</p>
+        <form id="form-suprimir" class="suprimir" novalidate>
+          <label>Correo<input type="email" id="supr-correo" autocomplete="off" required maxlength="254"></label>
+          <label>Escríbelo otra vez para confirmar<input type="email" id="supr-confirmar" autocomplete="off" required maxlength="254"></label>
+          <button type="submit" class="btn btn-peligro">Suprimir registros</button>
+        </form>
+        <p class="muted" id="supr-estado" role="status" aria-live="polite"></p>
       </section>
     </section>
   </main>

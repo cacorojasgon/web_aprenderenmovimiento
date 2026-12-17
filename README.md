@@ -113,21 +113,43 @@ Cambiar la contraseña del panel: `npm run hash-password`, reemplazar `ADMIN_PAS
 redeploy. Cambiar `SESSION_SECRET` cierra todas las sesiones abiertas y vence los enlaces de 24 h a las licencias
 firmadas; las licencias ya emitidas conservan su sello y siguen disponibles en el panel.
 
+## Licencia de los materiales
+
+Desde la versión 2.0 los materiales se distribuyen bajo **Creative Commons Atribución-NoComercial-CompartirIgual 4.0
+Internacional (CC BY-NC-SA 4.0)**, según la minuta de la DPI (23-11-2026) con visto bueno de la DPO. La licencia
+rige el uso; el sitio solo exige una **constancia electrónica de descarga** (términos y condiciones v2.0) para la
+descarga directa desde este sitio. Quien recibe el material de terceros no necesita registrarse.
+
+- Cada material lleva su versión en `RECURSOS` (`api/_lib/catalogo.js`) y el aviso CC dentro del archivo
+  (pie de página y bloque final de la plantilla Word).
+- La insignia del sitio (`src/img/cc-by-nc-sa.svg`) usa los íconos Creative Commons de Font Awesome Free (CC BY 4.0).
+- Los usos comerciales se solicitan con el motivo «Solicitar autorización de uso comercial» del formulario.
+
 ## Qué se registra
 
-Cada descarga guarda: fecha y hora del servidor, recurso, versión de licencia aceptada, nombre y correo
-electrónico de quien firma, sección de origen y un identificador técnico de sesión aleatorio. Si el registro no
-está disponible, el archivo no se entrega. Las copias sin firmar de la licencia se registran sin datos personales.
-No se guardan IP.
+Para descargar, la persona indica nombre y correo y marca dos declaraciones requeridas: (1) conocimiento de la
+licencia CC y aceptación de los términos, y (2) autorización del registro para trazabilidad. Una tercera, opcional,
+autoriza el contacto para encuestas de impacto. Cada descarga guarda: fecha y hora del servidor, recurso y su
+versión, versión de la constancia, nombre, correo, las tres declaraciones, sección de origen y un identificador
+técnico de sesión aleatorio. Si el registro no está disponible, el archivo no se entrega. Las copias sin firmar de
+los términos se registran sin datos personales. No se guardan IP.
 
-## Licencia firmada
+**Conservación: 5 años** (`CONSERVACION_ANIOS`). Cada constancia (`cm:lic:<id>`) se guarda con vencimiento y los
+eventos vencidos se eliminan del registro al descargar o al abrir el panel.
 
-La descarga funciona como firma electrónica simple (Ley N° 19.799): la persona indica su
-nombre y correo, marca la casilla y presiona «Firmar y descargar». El servidor guarda la constancia (`cm:lic:<id>`
-en Upstash, además del registro de eventos) con la fecha y hora del servidor, la huella SHA-256 del texto aceptado
-y un sello HMAC; los primeros 20 caracteres del sello son el **código de verificación** que aparece en el PDF.
+**Supresión:** en `/admin` → Tablas → «Supresión de datos personales», se ingresa el correo dos veces y se borran
+todas sus descargas y constancias. Atiende las solicitudes recibidas por la política de privacidad de la UNAB o con
+el motivo «Ejercer derechos sobre mis datos personales». Los correos ya enviados por Resend no se borran desde aquí.
 
-- Quien firma descarga el PDF o se lo envía por correo durante 24 horas (máx. 3 envíos por licencia y día).
-- En `/admin` → Tablas → Registro de aceptaciones, el botón **PDF** de cada fila regenera la copia firmada
-  (mismo contenido que la entregada); el Excel incluye nombre, ID de aceptación y código de verificación.
-- Para verificar una copia presentada: buscar su ID en el panel y comparar el código de verificación.
+## Constancia firmada
+
+La descarga funciona como firma electrónica simple (Ley N° 19.799): la persona indica su nombre y correo, marca
+las declaraciones y presiona «Registrar mi descarga». El servidor guarda la constancia (`cm:lic:<id>` en Upstash,
+además del registro de eventos) con la fecha y hora del servidor, la huella SHA-256 del texto aceptado y un sello
+HMAC; los primeros 20 caracteres del sello son el **código de verificación** que aparece en el PDF. Las firmas de
+la licencia propia v1.0 se conservan y siguen emitiendo su PDF original.
+
+- Quien firma descarga el PDF o se lo envía por correo durante 24 horas (máx. 3 envíos por constancia y día).
+- En `/admin` → Tablas → Registro de descargas, el botón **PDF** de cada fila regenera la copia firmada
+  (mismo contenido que la entregada); el Excel incluye nombre, versión del material, identificador y código.
+- Para verificar una copia presentada: buscar su identificador en el panel y comparar el código de verificación.

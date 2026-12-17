@@ -53,6 +53,7 @@
       datos = r.j;
       prepararFiltroRecursos();
       $('actualizado').textContent = 'Actualizado ' + new Intl.DateTimeFormat('es-CL', { timeZone: ZONA, timeStyle: 'short' }).format(new Date(datos.generado));
+      $('supr-conservacion').textContent = 'Los registros se conservan ' + (datos.conservacionAnios || 5) + ' años y luego se eliminan solos.';
       mostrar('panel');
       render();
     }).catch(function () {
@@ -346,7 +347,7 @@
       var chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = p.recurso.formato + ' · ' + p.recurso.etapas.join(', '); art.appendChild(chip);
       var dl = document.createElement('dl');
       [['Descargas en el período', fmt.format(p.descargas)], ['Total histórico', fmt.format(p.historico)], ['Correos únicos', fmt.format(p.correos)],
-        ['Sesiones únicas', fmt.format(p.sesiones)],         ['Copias de la licencia', fmt.format(p.copias)], ['Versión de licencia', p.versiones], ['Última descarga', p.ultima ? fechaHora(p.ultima) : '—']]
+        ['Sesiones únicas', fmt.format(p.sesiones)], ['Copias de los términos', fmt.format(p.copias)], ['Versión de licencia o constancia', p.versiones], ['Última descarga', p.ultima ? fechaHora(p.ultima) : '—']]
         .forEach(function (x) {
           var dt = document.createElement('dt'); dt.textContent = x[0];
           var dd = document.createElement('dd'); dd.textContent = x[1];
@@ -375,7 +376,7 @@
     });
   }
 
-  // ---------- Licencias firmadas ----------
+  // ---------- Copias firmadas (licencia v1.0 o constancia de descarga v2.0) ----------
   // Las descargas tienen copia firmada (nombre + sello del servidor).
   function firmada(e) { return e.e === 'descarga' && e.id && e.f && e.n; }
   function codigo(e) { return e.f.slice(0, 20).toUpperCase().match(/.{4}/g).join('-'); }
@@ -390,16 +391,16 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'btn-mini'; b.textContent = 'PDF';
     b.title = 'Código de verificación ' + codigo(e);
-    b.setAttribute('aria-label', 'Descargar la licencia firmada por ' + e.n + ' (' + fechaHora(e.t) + ')');
+    b.setAttribute('aria-label', 'Descargar la copia firmada por ' + e.n + ' (' + fechaHora(e.t) + ')');
     b.addEventListener('click', function () {
       b.disabled = true; b.textContent = '…';
       fetch('/api/admin/licencia?id=' + encodeURIComponent(e.id), { credentials: 'same-origin' })
         .then(function (r) {
           if (r.status === 401) { mostrar('login'); return null; }
-          if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'No se pudo obtener la licencia.'); });
+          if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'No se pudo obtener la copia firmada.'); });
           return r.blob();
         })
-        .then(function (blob) { if (blob) guardar(blob, 'Licencia_firmada_COGNI-move_' + e.id.slice(0, 8) + '.pdf'); b.textContent = 'PDF'; })
+        .then(function (blob) { if (blob) guardar(blob, (e.v === '1.0' ? 'Licencia_firmada_COGNI-move_' : 'Constancia_descarga_COGNI-move_') + e.id.slice(0, 8) + '.pdf'); b.textContent = 'PDF'; })
         .catch(function (err) { b.textContent = 'Error'; b.title = err.message || 'No hay conexión con el servidor.'; })
         .then(function () { b.disabled = false; });
     });
@@ -444,6 +445,25 @@
     $('pag-ant').disabled = pagina === 0;
     $('pag-sig').disabled = pagina >= paginas - 1;
   }
+  // ---------- Supresión de datos personales ----------
+  $('form-suprimir').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var correo = $('supr-correo').value.trim().toLowerCase(), confirmar = $('supr-confirmar').value.trim().toLowerCase(), est = $('supr-estado');
+    if (!correo || correo !== confirmar) { est.textContent = 'Los dos correos deben coincidir.'; return; }
+    if (!window.confirm('Se eliminarán todas las descargas y constancias de ' + correo + '. Esta acción no se puede deshacer. ¿Continuar?')) return;
+    var boton = this.querySelector('button'); boton.disabled = true; est.textContent = 'Suprimiendo…';
+    api('/api/admin/suprimir', { method: 'POST', body: { correo: correo, confirmar: correo } }).then(function (r) {
+      boton.disabled = false;
+      if (r.status === 401) { mostrar('login'); return; }
+      if (!r.ok) { est.textContent = r.j.error || 'No se pudo completar la supresión.'; return; }
+      est.textContent = r.j.eventos || r.j.constancias
+        ? 'Listo: se eliminaron ' + r.j.eventos + ' registro(s) y ' + r.j.constancias + ' constancia(s) de ' + correo + '.'
+        : 'No había registros asociados a ' + correo + '.';
+      $('form-suprimir').reset();
+      cargar();
+    }).catch(function () { boton.disabled = false; est.textContent = 'No hay conexión con el servidor.'; });
+  });
+
   $('pag-ant').addEventListener('click', function () { pagina--; renderTablas(); });
   $('pag-sig').addEventListener('click', function () { pagina++; renderTablas(); });
 
@@ -456,13 +476,14 @@
         ['Período', textoFiltros(calc.rango)],
         ['Recurso', recSel.options[recSel.selectedIndex].text],
         ['Seguimiento', $('f-seguimiento').options[$('f-seguimiento').selectedIndex].text],
-        ['Descargas con licencia aceptada (período)', String(k.descargas)],
+        ['Descargas registradas (período)', String(k.descargas)],
         ['Descargas totales (histórico)', String(k.historico)],
         ['Correos únicos (período)', String(k.correos)],
         ['Personas que autorizan seguimiento (período)', String(k.seguimiento)],
-        ['Licencias firmadas (período)', String(calc.enRango.filter(firmada).length)],
+        ['Copias firmadas: licencias v1.0 y constancias v2.0 (período)', String(calc.enRango.filter(firmada).length)],
         ['Sesiones únicas (período)', String(k.sesiones)],
-        ['Copias de la licencia guardadas (período)', String(k.copias)],
+        ['Copias de los términos guardadas (período)', String(k.copias)],
+        ['Conservación de los registros', (datos.conservacionAnios || 5) + ' años desde la descarga'],
         ['Recursos descargados', k.recursos + ' de ' + k.totalRecursos],
         ['Generado', fechaHora(new Date().toISOString()) + ' (hora de Chile)'],
       ] },
@@ -474,8 +495,8 @@
         filas: calc.porOrigen.map(function (f) { return [f.nombre, f.n]; }) },
       { nombre: 'Por correo', columnas: [{ titulo: 'Correo', ancho: 36 }, { titulo: 'Nombre', ancho: 30 }, { titulo: 'Descargas', tipo: 'numero', ancho: 12 }, { titulo: 'Primera descarga', tipo: 'fecha', ancho: 20 }, { titulo: 'Última descarga', tipo: 'fecha', ancho: 20 }, { titulo: 'Autoriza seguimiento', ancho: 20 }, { titulo: 'Recursos', ancho: 50 }],
         filas: porCorreo().map(function (x) { return [x.correo, x.nombre, x.n, partes(x.primera), partes(x.ultima), x.sg === null ? '' : x.sg ? 'Sí' : 'No', Array.from(x.recursos).join(', ')]; }) },
-      { nombre: 'Registro', columnas: [{ titulo: 'Fecha y hora (Chile)', tipo: 'fecha', ancho: 20 }, { titulo: 'Evento', ancho: 32 }, { titulo: 'Recurso', ancho: 44 }, { titulo: 'Nombre', ancho: 30 }, { titulo: 'Correo', ancho: 34 }, { titulo: 'Versión de licencia', ancho: 18 }, { titulo: 'ID de aceptación', ancho: 38 }, { titulo: 'Código de verificación', ancho: 26 }, { titulo: 'Autoriza seguimiento', ancho: 20 }, { titulo: 'Origen', ancho: 32 }, { titulo: 'Sesión', ancho: 40 }],
-        filas: eventosOrdenados().map(function (e) { var ok = firmada(e); return [partes(e.t), datos.tiposEvento[e.e] || e.e, nombreRecurso(e.r), e.n || '', e.m || '', e.v, ok ? e.id : '', ok ? codigo(e) : '', textoSeguimiento(e) === '—' ? '' : textoSeguimiento(e), datos.origenes[e.o] || e.o, e.s]; }) },
+      { nombre: 'Registro', columnas: [{ titulo: 'Fecha y hora (Chile)', tipo: 'fecha', ancho: 20 }, { titulo: 'Evento', ancho: 32 }, { titulo: 'Recurso', ancho: 44 }, { titulo: 'Versión del material', ancho: 12 }, { titulo: 'Nombre', ancho: 30 }, { titulo: 'Correo', ancho: 34 }, { titulo: 'Versión de licencia', ancho: 18 }, { titulo: 'ID de aceptación', ancho: 38 }, { titulo: 'Código de verificación', ancho: 26 }, { titulo: 'Autoriza seguimiento', ancho: 20 }, { titulo: 'Origen', ancho: 32 }, { titulo: 'Sesión', ancho: 40 }],
+        filas: eventosOrdenados().map(function (e) { var ok = firmada(e); return [partes(e.t), datos.tiposEvento[e.e] || e.e, nombreRecurso(e.r), e.rv || '', e.n || '', e.m || '', e.v, ok ? e.id : '', ok ? codigo(e) : '', textoSeguimiento(e) === '—' ? '' : textoSeguimiento(e), datos.origenes[e.o] || e.o, e.s]; }) },
     ];
     XLSXMin.descargar('COGNI-move_descargas_' + hoy() + '.xlsx', hojas);
   });

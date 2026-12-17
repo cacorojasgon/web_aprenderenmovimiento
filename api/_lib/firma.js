@@ -11,6 +11,8 @@ export const claveLicencia = (id) => `cm:lic:${id}`;
 export function sello(reg) {
   const campos = ['cm-licencia', reg.id, reg.t, reg.n, reg.m, reg.r, reg.v, reg.h];
   if (typeof reg.sg === 'boolean') campos.push(reg.sg);
+  // Desde la versión 2.0: versión del material y declaraciones obligatorias.
+  if (reg.rv !== undefined || reg.tc !== undefined || reg.dt !== undefined) campos.push(reg.rv ?? null, reg.tc === true, reg.dt === true);
   return createHmac('sha256', secreto()).update(JSON.stringify(campos)).digest('hex');
 }
 

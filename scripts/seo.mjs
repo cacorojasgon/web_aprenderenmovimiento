@@ -2,6 +2,8 @@
 // Las publicaciones, el equipo y las preguntas frecuentes se leen de la propia página, así que se mantienen
 // al día solos al editar el contenido. Prioridad de audiencia: académica, docente e institucional.
 
+import { RECURSOS, LICENCIA_CC } from '../api/_lib/catalogo.js';
+
 export const SITIO = 'https://cognicionenmovimiento.cl';
 
 const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -123,8 +125,23 @@ export function jsonLd(html) {
     isPartOf: { '@id': sitio['@id'] },
     about: { '@id': programa['@id'] },
   };
+  // Materiales descargables: licencia abierta legible por máquinas (Google la usa en resultados y búsqueda de imágenes).
+  const materiales = RECURSOS.map((r) => ({
+    '@type': 'LearningResource',
+    '@id': `${SITIO}/#material-${r.id}`,
+    name: r.nombre,
+    version: r.version,
+    encodingFormat: r.mime,
+    inLanguage: 'es',
+    educationalLevel: r.etapas,
+    isAccessibleForFree: true,
+    license: LICENCIA_CC.url,
+    copyrightHolder: { '@id': UNAB['@id'] },
+    publisher: { '@id': programa['@id'] },
+    url: `${SITIO}/#aplicaciones`,
+  }));
   const faq = preguntas(html);
-  const grafo = [programa, FACULTAD, UNAB, ANID, sitio, pagina, proyecto, ...personas, ...articulos];
+  const grafo = [programa, FACULTAD, UNAB, ANID, sitio, pagina, proyecto, ...personas, ...articulos, ...materiales];
   if (faq.length) {
     grafo.push({
       '@type': 'FAQPage',

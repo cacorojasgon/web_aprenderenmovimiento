@@ -1,12 +1,15 @@
-// POST /api/descarga — única vía para obtener un recurso: exige la aceptación de la licencia vigente,
-// firmada con el nombre y el correo de quien descarga; deja constancia en el registro (cláusulas 12 y 14)
-// y recién entonces entrega el archivo. Si no se puede registrar, no se entrega.
+// POST /api/descarga — única vía para descargar un recurso desde el sitio. Exige las declaraciones de la
+// constancia vigente (conocimiento de la licencia CC BY-NC-SA 4.0 y aceptación de los términos; registro de
+// nombre y correo para la trazabilidad), deja constancia firmada y recién entonces entrega el archivo.
+// La constancia no limita los derechos CC de nadie: solo condiciona la descarga directa desde este sitio.
+// Si no se puede registrar, no se entrega.
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { json, ipCliente, validarOrigen, leerJson, texto, EMAIL_RE } from './_lib/http.js';
 import { kvConfigurado, limitar, pipeline, CLAVE_EVENTOS } from './_lib/kv.js';
-import { RECURSOS, VERSION_VIGENTE, ORIGENES } from './_lib/catalogo.js';
+import { purgarVencidos } from './_lib/retencion.js';
+import { RECURSOS, VERSION_VIGENTE, ORIGENES, CONSERVACION_SEG } from './_lib/catalogo.js';
 import { LICENCIAS } from './_lib/licencias/index.js';
 import { sello, codigoVerificacion, tokenLicencia, claveLicencia } from './_lib/firma.js';
 
@@ -18,18 +21,22 @@ export function validarDescarga(d) {
   const recurso = RECURSOS.find((r) => r.nombre === d.recurso);
   if (!recurso) return { error: 'Recurso no disponible.' };
   if (d.version !== VERSION_VIGENTE) return { error: 'La licencia cambió. Recarga la página y vuelve a revisarla.' };
-  if (d.acepta !== true) return { error: 'Debes aceptar la licencia para descargar.' };
+  if (d.acepta !== true) return { error: 'Debes aceptar los términos y condiciones y la licencia CC para descargar.' };
+  if (d.datos !== true) return { error: 'Debes autorizar el registro de tu nombre y correo para dejar constancia de la descarga.' };
   const nombre = texto(typeof d.nombre === 'string' ? d.nombre.replace(/\s+/g, ' ') : d.nombre, { min: 3, max: 100 });
   if (!nombre || !NOMBRE_RE.test(nombre)) return { error: 'Escribe tu nombre completo, solo con letras.' };
   const email = texto(d.email, { min: 6, max: 254 });
   if (!email || !EMAIL_RE.test(email)) return { error: 'Ingresa un correo electrónico válido.' };
   if (typeof d.sesion !== 'string' || !UUID_RE.test(d.sesion)) return { error: 'Solicitud inválida.' };
-  // Autorización opcional y separada (cláusula 12) para que el equipo de investigación contacte a quien firma.
+  // Consentimiento opcional y separado para que el equipo de investigación contacte a quien firma (medición de impacto).
   if (d.seguimiento !== undefined && typeof d.seguimiento !== 'boolean') return { error: 'Solicitud inválida.' };
   const origen = Object.hasOwn(ORIGENES, d.origen) ? d.origen : 'otro';
   return {
     recurso,
-    evento: { e: 'descarga', r: recurso.id, v: VERSION_VIGENTE, o: origen, s: d.sesion.toLowerCase(), m: email.toLowerCase(), n: nombre, sg: d.seguimiento === true },
+    evento: {
+      e: 'descarga', r: recurso.id, rv: recurso.version, v: VERSION_VIGENTE, o: origen, s: d.sesion.toLowerCase(),
+      m: email.toLowerCase(), n: nombre, tc: true, dt: true, sg: d.seguimiento === true,
+    },
   };
 }
 
@@ -65,10 +72,16 @@ export async function POST(request) {
       return json(429, { error: 'Hiciste varias descargas seguidas. Espera unos minutos antes de volver a intentarlo.' });
     }
     const registro = JSON.stringify(reg);
-    await pipeline([['LPUSH', CLAVE_EVENTOS, registro], ['SET', claveLicencia(reg.id), registro]]);
+    await pipeline([['LPUSH', CLAVE_EVENTOS, registro], ['SET', claveLicencia(reg.id), registro, 'EX', String(CONSERVACION_SEG)]]);
   } catch {
     console.error('descarga: fallo de almacenamiento');
     return json(503, { error: NO_DISPONIBLE });
+  }
+
+  try {
+    await purgarVencidos();
+  } catch {
+    console.error('descarga: no se pudo depurar el registro vencido');
   }
 
   return new Response(archivo, {

@@ -31,7 +31,7 @@ test('seo: los datos estructurados salen de la página (publicaciones, equipo y 
   assert.ok(preguntas(html).length >= 10);
   const datos = jsonLd(html);
   const tipos = datos['@graph'].map((n) => n['@type']);
-  for (const t of ['ResearchOrganization', 'CollegeOrUniversity', 'WebSite', 'WebPage', 'ResearchProject', 'Person', 'ScholarlyArticle', 'FAQPage']) {
+  for (const t of ['ResearchOrganization', 'CollegeOrUniversity', 'WebSite', 'WebPage', 'ResearchProject', 'Person', 'ScholarlyArticle', 'FAQPage', 'LearningResource']) {
     assert.ok(tipos.includes(t), `falta ${t}`);
   }
   // Toda referencia @id apunta a un nodo del grafo.
@@ -50,4 +50,14 @@ test('seo: robots.txt anuncia el sitemap y el sitemap usa el dominio canónico',
   assert.match(robots(), new RegExp(`Sitemap: ${SITIO}/sitemap.xml`));
   assert.match(robots(), /Disallow: \/api\//);
   assert.match(sitemap(), new RegExp(`<loc>${SITIO}/</loc>`));
+});
+
+test('seo: cada material declara la licencia CC BY-NC-SA 4.0 y su versión', () => {
+  const materiales = jsonLd(html)['@graph'].filter((n) => n['@type'] === 'LearningResource');
+  assert.ok(materiales.length >= 1);
+  for (const m of materiales) {
+    assert.equal(m.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/');
+    assert.match(m.version, /^\d+\.\d+$/);
+  }
+  assert.match(html, /rel="noopener license"/);
 });

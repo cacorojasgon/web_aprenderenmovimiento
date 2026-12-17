@@ -1,6 +1,6 @@
 // Lectura de una licencia firmada y armado de su PDF; común a /api/licencia, /api/licencia-correo y el panel.
 import { comando } from './kv.js';
-import { RECURSOS } from './catalogo.js';
+import { RECURSOS, DOCUMENTOS } from './catalogo.js';
 import { LICENCIAS } from './licencias/index.js';
 import { claveLicencia } from './firma.js';
 import { pdfLicenciaFirmada } from './licencia-pdf.js';
@@ -17,7 +17,7 @@ export async function leerLicencia(id) {
   return reg;
 }
 
-export const nombreArchivo = (reg) => `Licencia_firmada_COGNI-move_${reg.id.slice(0, 8)}.pdf`;
+export const nombreArchivo = (reg) => `${(DOCUMENTOS[reg.v] || DOCUMENTOS['1.0']).archivo}_${reg.id.slice(0, 8)}.pdf`;
 
 export async function pdfDe(reg) {
   return pdfLicenciaFirmada(reg, RECURSOS.find((r) => r.id === reg.r), LICENCIAS[reg.v]);
