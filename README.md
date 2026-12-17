@@ -122,7 +122,8 @@ descarga directa desde este sitio. Quien recibe el material de terceros no neces
 
 - Cada material lleva su versión en `RECURSOS` (`api/_lib/catalogo.js`) y el aviso CC dentro del archivo
   (pie de página y bloque final de la plantilla Word).
-- La insignia del sitio (`src/img/cc-by-nc-sa.svg`) usa los íconos Creative Commons de Font Awesome Free (CC BY 4.0).
+- La insignia (`src/img/cc-by-nc-sa.svg`, también en la plantilla Word) es la oficial de Creative Commons, tomada del
+  paquete `@creativecommons/cc-assets`; se usa según la política de marcas de CC para indicar la licencia aplicada.
 - Los usos comerciales se solicitan con el motivo «Solicitar autorización de uso comercial» del formulario.
 
 ## Qué se registra
