@@ -11,7 +11,8 @@ import { pdfDe } from '../api/_lib/licencia-firmada.js';
 import { armarCorreoLicencia } from '../api/licencia-correo.js';
 import { POST as postLicencia } from '../api/licencia.js';
 import { RECURSOS, VERSION_VIGENTE, CONSERVACION_SEG, DOCUMENTOS } from '../api/_lib/catalogo.js';
-import { vencido } from '../api/_lib/retencion.js';
+import { vencido, anonimizar, contactoVigente, referenciaCon } from '../api/_lib/retencion.js';
+import { sello as selloDe } from '../api/_lib/firma.js';
 import { nombreArchivo } from '../api/_lib/licencia-firmada.js';
 import { hashPassword, verificarCredenciales, cookieSesion, sesionValida } from '../api/_lib/auth.js';
 
@@ -224,4 +225,30 @@ test('retención: los registros vencen a los 5 años y lo ilegible se descarta',
   assert.equal(vencido(JSON.stringify({ t: '2026-12-14T00:00:00Z' }), ahora), true);
   assert.equal(vencido('no-es-json', ahora), true);
   assert.equal(vencido(JSON.stringify({ t: 'fecha rota' }), ahora), true);
+});
+
+test('datos: anonimizar quita nombre, correo e identificadores y conserva lo estadístico', () => {
+  const reg = { ...registroFirmado(), sg: true };
+  const a = anonimizar(reg, new Date('2027-01-05T10:00:00Z'));
+  for (const k of ['n', 'm', 's', 'id', 'f', 'h', 'sg']) assert.equal(a[k], undefined, k);
+  assert.deepEqual(Object.keys(a).sort(), ['an', 'dt', 'e', 'o', 'r', 'rv', 't', 'tc', 'v']);
+  assert.equal(a.t, reg.t);
+  assert.equal(a.an, '2027-01-05T10:00:00.000Z');
+});
+
+test('datos: retirar el contacto no altera el sello y una autorización posterior vuelve a valer', () => {
+  const reg = { ...registroFirmado(), sg: true };
+  assert.equal(contactoVigente(reg, undefined), true);
+  assert.equal(contactoVigente(reg, '2026-11-01T00:00:00Z'), true, 'autorizó después del retiro');
+  assert.equal(contactoVigente(reg, '2026-11-03T00:00:00Z'), false, 'retiró después de autorizar');
+  assert.equal(contactoVigente({ ...reg, sg: false }, undefined), false);
+  assert.equal(selloDe(reg), selloDe({ ...reg }), 'el registro firmado no cambia');
+});
+
+test('datos: la referencia de una solicitud es seudónima, estable e ignora mayúsculas', () => {
+  const r = referenciaCon('sal-de-prueba', 'Ana.Perez@Colegio.cl');
+  assert.match(r, /^[0-9a-f]{16}$/);
+  assert.equal(r, referenciaCon('sal-de-prueba', ' ana.perez@colegio.cl '));
+  assert.notEqual(r, referenciaCon('otra-sal', 'ana.perez@colegio.cl'));
+  assert.ok(!r.includes('ana'));
 });

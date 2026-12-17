@@ -107,14 +107,25 @@
         </div>
       </section>
       <section class="card" aria-labelledby="supr-titulo">
-        <div class="card-cab"><h2 id="supr-titulo">Supresión de datos personales</h2><p class="muted" id="supr-conservacion"></p></div>
-        <p class="muted">Atiende una solicitud de supresión o revocación: borra todas las descargas y constancias firmadas asociadas a un correo. No se puede deshacer y no afecta los derechos de la licencia CC de esa persona.</p>
+        <div class="card-cab"><h2 id="supr-titulo">Derechos sobre datos personales</h2><p class="muted" id="supr-conservacion"></p></div>
+        <p class="muted">Atiende una solicitud recibida por la política de privacidad de la UNAB o por el formulario de contacto. Ninguna acción afecta los derechos de la licencia CC de la persona.</p>
         <form id="form-suprimir" class="suprimir" novalidate>
-          <label>Correo<input type="email" id="supr-correo" autocomplete="off" required maxlength="254"></label>
-          <label>Escríbelo otra vez para confirmar<input type="email" id="supr-confirmar" autocomplete="off" required maxlength="254"></label>
-          <button type="submit" class="btn btn-peligro">Suprimir registros</button>
+          <fieldset class="acciones-datos">
+            <legend>Acción</legend>
+            <label><input type="radio" name="accion" value="contacto" checked> <span><strong>Retirar solo la autorización de contacto.</strong> Conserva el registro de sus descargas; deja de figurar entre quienes aceptan encuestas.</span></label>
+            <label><input type="radio" name="accion" value="anonimizar"> <span><strong>Anonimizar.</strong> Quita nombre, correo e identificadores y borra sus constancias; sus descargas siguen contando en las estadísticas.</span></label>
+            <label><input type="radio" name="accion" value="suprimir"> <span><strong>Suprimir todo.</strong> Borra sus descargas y constancias; dejan de contar en las estadísticas.</span></label>
+          </fieldset>
+          <div class="suprimir-campos">
+            <label>Correo<input type="email" id="supr-correo" autocomplete="off" required maxlength="254"></label>
+            <label>Escríbelo otra vez para confirmar<input type="email" id="supr-confirmar" autocomplete="off" required maxlength="254"></label>
+            <button type="submit" class="btn btn-peligro">Aplicar</button>
+          </div>
         </form>
         <p class="muted" id="supr-estado" role="status" aria-live="polite"></p>
+        <h3 class="sub">Solicitudes atendidas</h3>
+        <p class="muted">Se guarda una referencia seudónima del correo, no el correo. Al aplicar una acción, el panel muestra la referencia: entrégala a la persona como número de su solicitud.</p>
+        <div class="tabla-wrap"><table id="t-solicitudes"></table></div>
       </section>
     </section>
   </main>

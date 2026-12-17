@@ -122,8 +122,14 @@ td.correo { overflow-wrap: anywhere; }
 }
 
 /* Supresión de datos personales */
-.suprimir { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
-.suprimir label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
-.suprimir input { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 260px; background: var(--surface); color: var(--ink); }
+.suprimir { display: flex; flex-direction: column; gap: 14px; }
+.suprimir-campos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+.acciones-datos { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+.acciones-datos legend { padding: 0 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.acciones-datos label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink); cursor: pointer; }
+.acciones-datos input { margin: 3px 0 0; width: auto; min-width: 0; flex: 0 0 auto; }
+.card h3.sub { margin: 8px 0 0; font-size: 16px; }
+.suprimir-campos label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.suprimir-campos input { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 260px; background: var(--surface); color: var(--ink); }
 .btn-peligro { background: #B3261E; border-color: #B3261E; color: #FFFFFF; }
 .btn-peligro:hover { border-color: #7F1B16; background: #7F1B16; }

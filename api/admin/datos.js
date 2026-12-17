@@ -1,7 +1,7 @@
 // GET /api/admin/datos — catálogo de recursos y registro completo de eventos, solo con sesión válida.
 import { json } from '../_lib/http.js';
 import { kvConfigurado, comando, CLAVE_EVENTOS } from '../_lib/kv.js';
-import { purgarVencidos } from '../_lib/retencion.js';
+import { purgarVencidos, conContactoVigente, leerSolicitudes, ACCIONES } from '../_lib/retencion.js';
 import { sesionValida } from '../_lib/auth.js';
 import { RECURSOS, EVENTOS, ORIGENES, CONSERVACION_ANIOS } from '../_lib/catalogo.js';
 
@@ -23,5 +23,15 @@ export async function GET(request) {
       // Se omite cualquier entrada corrupta.
     }
   }
-  return json(200, { generado: new Date().toISOString(), recursos: RECURSOS, tiposEvento: EVENTOS, origenes: ORIGENES, conservacionAnios: CONSERVACION_ANIOS, eventos });
+  let vigentes, solicitudes;
+  try {
+    vigentes = await conContactoVigente(eventos);
+    solicitudes = await leerSolicitudes();
+  } catch {
+    return json(503, { error: 'No se pudo leer el registro.' });
+  }
+  return json(200, {
+    generado: new Date().toISOString(), recursos: RECURSOS, tiposEvento: EVENTOS, origenes: ORIGENES,
+    conservacionAnios: CONSERVACION_ANIOS, acciones: ACCIONES, solicitudes, eventos: vigentes,
+  });
 }

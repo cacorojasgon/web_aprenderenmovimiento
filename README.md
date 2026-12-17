@@ -137,9 +137,21 @@ los términos se registran sin datos personales. No se guardan IP.
 **Conservación: 5 años** (`CONSERVACION_ANIOS`). Cada constancia (`cm:lic:<id>`) se guarda con vencimiento y los
 eventos vencidos se eliminan del registro al descargar o al abrir el panel.
 
-**Supresión:** en `/admin` → Tablas → «Supresión de datos personales», se ingresa el correo dos veces y se borran
-todas sus descargas y constancias. Atiende las solicitudes recibidas por la política de privacidad de la UNAB o con
-el motivo «Ejercer derechos sobre mis datos personales». Los correos ya enviados por Resend no se borran desde aquí.
+**Derechos sobre datos personales:** en `/admin` → Tablas → «Derechos sobre datos personales» se ingresa el
+correo dos veces y se elige una acción:
+
+- **Retirar solo la autorización de contacto.** Conserva las descargas. El retiro se guarda aparte
+  (`cm:contacto-retirado`), sin modificar las constancias firmadas, por lo que su sello sigue siendo válido. Si la
+  persona vuelve a descargar y autoriza el contacto, esa nueva autorización vale.
+- **Anonimizar.** Quita nombre, correo e identificadores, y borra las constancias. Las descargas siguen contando en
+  las estadísticas.
+- **Suprimir todo.** Borra las descargas y las constancias, que dejan de contar en las estadísticas.
+
+Cada acción queda en **Solicitudes atendidas** (`cm:solicitudes`, también en el Excel) con la fecha, la acción, la
+cantidad de registros y una **referencia seudónima** del correo: un HMAC con una sal propia guardada en Upstash
+(`cm:sal`), sin el correo en claro. Esa referencia se entrega a la persona como número de su solicitud. Las
+solicitudes y los retiros de contacto también se conservan 5 años. Los correos ya enviados por Resend, los PDF en
+poder de la persona y los Excel ya exportados no se modifican.
 
 ## Constancia firmada
 
