@@ -439,9 +439,6 @@
  "Tu nombre y correo se usan solo para dejar constancia de la descarga y se conservan por cinco años. No los usaremos para enviarte publicidad. Puedes revocar tu autorización según la": "Your name and email are used only to record the download and are kept for five years. We will not use them to send you advertising. You can withdraw your authorization under the",
  "política de privacidad de la Universidad Andrés Bello": "Universidad Andrés Bello privacy policy",
  "Requisito": "Required",
- "Declaro haber tomado conocimiento de que el Material se distribuye bajo CC BY-NC-SA 4.0 y de que su utilización, adaptación y distribución se rigen por las condiciones de dicha licencia, y acepto estos términos y condiciones de descarga.": "I acknowledge that the Material is distributed under CC BY-NC-SA 4.0 and that its use, adaptation, and distribution are governed by the terms of that license, and I accept these download terms (whose binding text is in Spanish).",
- "Autorizo el tratamiento de mi nombre, correo electrónico y antecedentes de la descarga para dejar constancia de ella. Conozco mi derecho a revocar esta autorización, sin afectar los derechos conferidos por CC BY-NC-SA 4.0.": "I authorize the processing of my name, email, and download details to keep a record of this download. I know I have the right to withdraw this authorization without affecting the rights granted by CC BY-NC-SA 4.0.",
- "Autorizo a la Universidad Andrés Bello a contactarme por correo electrónico para invitarme a responder encuestas voluntarias sobre la implementación e impacto de los materiales. Puedo revocarlo en cualquier momento.": "I authorize Universidad Andrés Bello to contact me by email to invite me to answer voluntary surveys about the implementation and impact of the materials. I can withdraw this at any time.",
  "Registrar mi descarga": "Register my download",
  "← Volver a los términos": "← Back to the terms",
  "✓ Registro de descarga realizado": "✓ Download registered",
@@ -454,5 +451,8 @@
  "Debes autorizar el registro de tu nombre y correo para dejar constancia de la descarga.": "You must authorize the recording of your name and email to keep a record of the download.",
  "El enlace de tu copia firmada venció. Vuelve a descargar el material para obtener una nueva.": "The link to your signed copy has expired. Download the material again to get a new one.",
  "La copia firmada no está disponible en este momento.": "The signed copy is not available right now.",
- "No encontramos esta copia firmada.": "We couldn't find this signed copy."
+ "No encontramos esta copia firmada.": "We couldn't find this signed copy.",
+ "Sé que este material se distribuye bajo la licencia CC BY-NC-SA 4.0 y acepto los términos y condiciones de descarga.": "I know this material is distributed under the CC BY-NC-SA 4.0 license, and I accept the download terms (whose binding text is in Spanish).",
+ "Autorizo que se registren mi nombre y correo para dejar constancia de esta descarga. Puedo retirar esta autorización cuando quiera, sin perder los derechos que me da la licencia.": "I authorize the recording of my name and email to keep a record of this download. I can withdraw this authorization at any time without losing the rights the license gives me.",
+ "Acepto que la Universidad Andrés Bello me invite por correo a responder encuestas voluntarias sobre el uso e impacto de este material. Puedo retirarlo cuando quiera.": "I agree that Universidad Andrés Bello may invite me by email to answer voluntary surveys about the use and impact of this material. I can withdraw this at any time."
 }
