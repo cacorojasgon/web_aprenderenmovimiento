@@ -91,15 +91,15 @@
     <section id="vista-tablas" role="tabpanel" aria-labelledby="tab-tablas" hidden>
       <section class="card">
         <h2>Resumen por recurso</h2>
-        <div class="tabla-wrap"><table id="t-recursos"></table></div>
+        <div tabindex="0" role="region" aria-label="Tabla: resumen por recurso" class="tabla-wrap"><table id="t-recursos"></table></div>
       </section>
       <div class="graficos">
-        <section class="card"><h2>Descargas por día</h2><div class="tabla-wrap alto"><table id="t-dias"></table></div></section>
-        <section class="card"><h2>Por sección de origen</h2><div class="tabla-wrap"><table id="t-origen"></table></div></section>
+        <section class="card"><h2>Descargas por día</h2><div tabindex="0" role="region" aria-label="Tabla: descargas por día" class="tabla-wrap alto"><table id="t-dias"></table></div></section>
+        <section class="card"><h2>Por sección de origen</h2><div tabindex="0" role="region" aria-label="Tabla: por sección de origen" class="tabla-wrap"><table id="t-origen"></table></div></section>
       </div>
       <section class="card">
         <div class="card-cab"><h2>Registro de descargas</h2><p class="muted" id="t-eventos-nota"></p></div>
-        <div class="tabla-wrap"><table id="t-eventos"></table></div>
+        <div tabindex="0" role="region" aria-label="Tabla: registro de descargas" class="tabla-wrap"><table id="t-eventos"></table></div>
         <div class="paginacion">
           <button type="button" class="btn" id="pag-ant">Anterior</button>
           <span id="pag-info" class="muted"></span>
@@ -125,7 +125,7 @@
         <p class="muted" id="supr-estado" role="status" aria-live="polite"></p>
         <h3 class="sub">Solicitudes atendidas</h3>
         <p class="muted">Se guarda una referencia seudónima del correo, no el correo. Al aplicar una acción, el panel muestra la referencia: entrégala a la persona como número de su solicitud.</p>
-        <div class="tabla-wrap"><table id="t-solicitudes"></table></div>
+        <div tabindex="0" role="region" aria-label="Tabla: solicitudes atendidas" class="tabla-wrap"><table id="t-solicitudes"></table></div>
       </section>
     </section>
   </main>
