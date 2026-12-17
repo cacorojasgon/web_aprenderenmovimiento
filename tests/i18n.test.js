@@ -22,7 +22,7 @@ test('idiomas: el texto firmable de la licencia y los elementos translate="no" n
   const textos = textosTraducibles(html);
   assert.ok(!textos.some((t) => t.startsWith('Cláusula Primera')), 'el texto de la licencia no debe traducirse');
   assert.ok(!textos.includes('English (US)'), 'el selector de idioma no debe traducirse');
-  assert.ok(textos.includes('Licencia de uso del material'), 'el resumen de la licencia sí se traduce');
+  assert.ok(textos.includes('Licencia y condiciones de descarga'), 'el resumen de la licencia sí se traduce');
 });
 
 test('idiomas: los mensajes de error del servidor tienen traducción', async () => {

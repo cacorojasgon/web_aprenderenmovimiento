@@ -27,7 +27,7 @@
   <header class="barra">
     <div>
       <p class="eyebrow">Cognición en Movimiento · Panel interno</p>
-      <h1>Descargas y licencias</h1>
+      <h1>Descargas y constancias</h1>
     </div>
     <div class="acciones">
       <span id="actualizado" class="muted"></span>
@@ -53,7 +53,7 @@
       <label>Recurso<select id="f-recurso"><option value="">Todos los recursos</option></select></label>
       <label>Seguimiento<select id="f-seguimiento">
           <option value="">Todas las firmas</option>
-          <option value="si">Autorizan contacto</option>
+          <option value="si">Autorizan contacto (impacto)</option>
           <option value="no">No autorizan contacto</option>
         </select></label>
       <div class="vistas" role="tablist" aria-label="Vista">
@@ -64,10 +64,10 @@
 
     <section id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen">
       <div class="kpis">
-        <div class="kpi kpi-hero"><p class="kpi-label">Descargas con licencia aceptada</p><p class="kpi-valor" id="k-descargas">0</p><p class="kpi-nota" id="k-descargas-nota"></p></div>
+        <div class="kpi kpi-hero"><p class="kpi-label">Descargas registradas</p><p class="kpi-valor" id="k-descargas">0</p><p class="kpi-nota" id="k-descargas-nota"></p></div>
         <div class="kpi"><p class="kpi-label">Personas que descargaron</p><p class="kpi-valor" id="k-correos">0</p><p class="kpi-nota" id="k-correos-nota">Correos únicos</p></div>
-        <div class="kpi"><p class="kpi-label">Autorizan seguimiento</p><p class="kpi-valor" id="k-seguimiento">0</p><p class="kpi-nota" id="k-seguimiento-nota">Personas que aceptan ser contactadas</p></div>
-        <div class="kpi"><p class="kpi-label">Copias de la licencia guardadas</p><p class="kpi-valor" id="k-copias">0</p><p class="kpi-nota">PDF o texto desde la ventana de descarga</p></div>
+        <div class="kpi"><p class="kpi-label">Autorizan contacto para medir impacto</p><p class="kpi-valor" id="k-seguimiento">0</p><p class="kpi-nota" id="k-seguimiento-nota">Personas que aceptan ser contactadas</p></div>
+        <div class="kpi"><p class="kpi-label">Copias de los términos guardadas</p><p class="kpi-valor" id="k-copias">0</p><p class="kpi-nota">PDF o texto desde la ventana de descarga</p></div>
         <div class="kpi"><p class="kpi-label">Recursos descargados</p><p class="kpi-valor" id="k-recursos">0</p><p class="kpi-nota" id="k-recursos-nota"></p></div>
       </div>
 
@@ -91,20 +91,41 @@
     <section id="vista-tablas" role="tabpanel" aria-labelledby="tab-tablas" hidden>
       <section class="card">
         <h2>Resumen por recurso</h2>
-        <div class="tabla-wrap"><table id="t-recursos"></table></div>
+        <div tabindex="0" role="region" aria-label="Tabla: resumen por recurso" class="tabla-wrap"><table id="t-recursos"></table></div>
       </section>
       <div class="graficos">
-        <section class="card"><h2>Descargas por día</h2><div class="tabla-wrap alto"><table id="t-dias"></table></div></section>
-        <section class="card"><h2>Por sección de origen</h2><div class="tabla-wrap"><table id="t-origen"></table></div></section>
+        <section class="card"><h2>Descargas por día</h2><div tabindex="0" role="region" aria-label="Tabla: descargas por día" class="tabla-wrap alto"><table id="t-dias"></table></div></section>
+        <section class="card"><h2>Por sección de origen</h2><div tabindex="0" role="region" aria-label="Tabla: por sección de origen" class="tabla-wrap"><table id="t-origen"></table></div></section>
       </div>
       <section class="card">
-        <div class="card-cab"><h2>Registro de aceptaciones</h2><p class="muted" id="t-eventos-nota"></p></div>
-        <div class="tabla-wrap"><table id="t-eventos"></table></div>
+        <div class="card-cab"><h2>Registro de descargas</h2><p class="muted" id="t-eventos-nota"></p></div>
+        <div tabindex="0" role="region" aria-label="Tabla: registro de descargas" class="tabla-wrap"><table id="t-eventos"></table></div>
         <div class="paginacion">
           <button type="button" class="btn" id="pag-ant">Anterior</button>
           <span id="pag-info" class="muted"></span>
           <button type="button" class="btn" id="pag-sig">Siguiente</button>
         </div>
+      </section>
+      <section class="card" aria-labelledby="supr-titulo">
+        <div class="card-cab"><h2 id="supr-titulo">Derechos sobre datos personales</h2><p class="muted" id="supr-conservacion"></p></div>
+        <p class="muted">Atiende una solicitud recibida por la política de privacidad de la UNAB o por el formulario de contacto. Ninguna acción afecta los derechos de la licencia CC de la persona.</p>
+        <form id="form-suprimir" class="suprimir" novalidate>
+          <fieldset class="acciones-datos">
+            <legend>Acción</legend>
+            <label><input type="radio" name="accion" value="contacto" checked> <span><strong>Retirar solo la autorización de contacto.</strong> Conserva el registro de sus descargas; deja de figurar entre quienes aceptan encuestas.</span></label>
+            <label><input type="radio" name="accion" value="anonimizar"> <span><strong>Anonimizar.</strong> Quita nombre, correo e identificadores y borra sus constancias; sus descargas siguen contando en las estadísticas.</span></label>
+            <label><input type="radio" name="accion" value="suprimir"> <span><strong>Suprimir todo.</strong> Borra sus descargas y constancias; dejan de contar en las estadísticas.</span></label>
+          </fieldset>
+          <div class="suprimir-campos">
+            <label>Correo<input type="email" id="supr-correo" autocomplete="off" required maxlength="254"></label>
+            <label>Escríbelo otra vez para confirmar<input type="email" id="supr-confirmar" autocomplete="off" required maxlength="254"></label>
+            <button type="submit" class="btn btn-peligro">Aplicar</button>
+          </div>
+        </form>
+        <p class="muted" id="supr-estado" role="status" aria-live="polite"></p>
+        <h3 class="sub">Solicitudes atendidas</h3>
+        <p class="muted">Se guarda una referencia seudónima del correo, no el correo. Al aplicar una acción, el panel muestra la referencia: entrégala a la persona como número de su solicitud.</p>
+        <div tabindex="0" role="region" aria-label="Tabla: solicitudes atendidas" class="tabla-wrap"><table id="t-solicitudes"></table></div>
       </section>
     </section>
   </main>

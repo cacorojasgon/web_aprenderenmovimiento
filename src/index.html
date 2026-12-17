@@ -28,10 +28,10 @@ details summary{cursor:pointer}
 .faq-tabs input{position:absolute;opacity:0;pointer-events:none}
 .faq-tablist{display:flex;gap:8px;flex-wrap:wrap}
 .faq-tablist label{cursor:pointer;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;background:#FFFFFF;color:#14213D;border:2px solid #2346C8}
-#faq-aula:checked ~ .faq-tablist label[for=faq-aula],#faq-cancha:checked ~ .faq-tablist label[for=faq-cancha]{background:#2346C8;color:#FFFFFF}
-#faq-aula:focus-visible ~ .faq-tablist label[for=faq-aula],#faq-cancha:focus-visible ~ .faq-tablist label[for=faq-cancha]{outline:3px solid #E8692E;outline-offset:2px}
+#faq-aula:checked ~ .faq-tablist label[for=faq-aula],#faq-cancha:checked ~ .faq-tablist label[for=faq-cancha],#faq-uso:checked ~ .faq-tablist label[for=faq-uso]{background:#2346C8;color:#FFFFFF}
+#faq-aula:focus-visible ~ .faq-tablist label[for=faq-aula],#faq-cancha:focus-visible ~ .faq-tablist label[for=faq-cancha],#faq-uso:focus-visible ~ .faq-tablist label[for=faq-uso]{outline:3px solid #E8692E;outline-offset:2px}
 .faq-panel{display:none}
-#faq-aula:checked ~ .faq-panel-aula,#faq-cancha:checked ~ .faq-panel-cancha{display:flex}
+#faq-aula:checked ~ .faq-panel-aula,#faq-cancha:checked ~ .faq-panel-cancha,#faq-uso:checked ~ .faq-panel-uso{display:flex}
 .faq-q{background:#FFFFFF;border-radius:12px;padding:14px 18px}
 .faq-q summary{font-weight:700;font-size:17px}
 .faq-q p{margin:10px 0 0;font-size:16px;color:#3B4763}
@@ -249,7 +249,7 @@ html{scroll-padding-top:140px}
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">Plantilla de ficha de actividad en aula</h3>
 <p style="margin: 0; font-size: 16px; color: #3B4763">Ejemplo de plantilla para diseñar una actividad de la estrategia en aula, en educación parvularia o escolar. Muestra de forma aplicada cómo una actividad puede responder a los ocho componentes mínimos del modelo, y puede adaptarse a las necesidades de cada grupo.</p>
 <a href="#contacto" data-licencia data-archivo="archivo-plantilla-ficha" data-recurso="Plantilla de ficha de actividad en aula" data-formato="Word (.docx)" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #0F7C6E; background: #FFFFFF; border: 2px solid #0F7C6E; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 15px">↓ Descargar plantilla (Word)</a>
-<p class="lic-hint">Descarga gratuita, sujeta a la aceptación de la licencia de uso.</p>
+<p class="lic-hint lic-cc-pie"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener license"><img src="/img/cc-by-nc-sa.svg" alt="Licencia CC BY-NC-SA 4.0" width="89" height="31" loading="lazy"></a> Descarga gratuita bajo licencia CC BY-NC-SA 4.0.</p>
 </div>
 </div>
 
@@ -293,7 +293,7 @@ html{scroll-padding-top:140px}
 <h4 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px">Plantilla de ficha de actividad en aula</h4>
 <p style="margin: 0; font-size: 15px; color: #3B4763">Ejemplo de plantilla para diseñar una actividad de la estrategia en aula, en educación parvularia o escolar. Muestra de forma aplicada cómo una actividad puede responder a los ocho componentes mínimos del modelo, y puede adaptarse a las necesidades de cada grupo.</p>
 <a href="#contacto" data-licencia data-archivo="archivo-plantilla-ficha" data-recurso="Plantilla de ficha de actividad en aula" data-formato="Word (.docx)" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #2346C8; background: #FFFFFF; border: 2px solid #2346C8; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 15px">↓ Descargar plantilla (Word)</a>
-<p class="lic-hint">Descarga gratuita, sujeta a la aceptación de la licencia de uso.</p>
+<p class="lic-hint lic-cc-pie"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener license"><img src="/img/cc-by-nc-sa.svg" alt="Licencia CC BY-NC-SA 4.0" width="89" height="31" loading="lazy"></a> Descarga gratuita bajo licencia CC BY-NC-SA 4.0.</p>
 </div>
 <a href="#contacto" data-motivo="Implementar la estrategia en aula" style="align-self: flex-start; text-decoration: none; color: #FFFFFF; background: #2346C8; border-radius: 10px; padding: 12px 20px; font-weight: 700">Solicitar información</a>
 </article>
@@ -570,12 +570,13 @@ html{scroll-padding-top:140px}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2346C8">Implementación</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.12">Preguntas frecuentes</h2>
-<p style="margin: 0; color: #3B4763">El equipo COGNI-move responde las dudas más comunes sobre cómo aplicar el modelo en el aula y en contexto deportivo.</p>
+<p style="margin: 0; color: #3B4763">El equipo COGNI-move responde las dudas más comunes sobre cómo aplicar el modelo en el aula y en contexto deportivo, y sobre la licencia de los materiales.</p>
 </div>
 <div class="faq-tabs" style="display: flex; flex-direction: column; gap: 24px">
 <input type="radio" name="faq-tab" id="faq-aula" checked="">
 <input type="radio" name="faq-tab" id="faq-cancha">
-<div class="faq-tablist"><label for="faq-aula">En el aula</label><label for="faq-cancha">En contexto deportivo</label></div>
+<input type="radio" name="faq-tab" id="faq-uso">
+<div class="faq-tablist"><label for="faq-aula">En el aula</label><label for="faq-cancha">En contexto deportivo</label><label for="faq-uso">Licencia y uso del material</label></div>
 <div class="faq-panel faq-panel-aula" style="flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">¿Puedo implementarlo?</h3>
@@ -641,6 +642,30 @@ html{scroll-padding-top:140px}
 </div>
 </div>
 </div>
+<div class="faq-panel faq-panel-uso" style="flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">¿Qué permite la licencia?</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<details class="faq-q"><summary>¿Bajo qué licencia se distribuyen los materiales?</summary><p>Bajo la licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). Permite copiar, redistribuir y adaptar los materiales sin fines comerciales, reconociendo la autoría y compartiendo las adaptaciones bajo la misma licencia.</p></details>
+<details class="faq-q"><summary>¿Puedo compartir el material o mis adaptaciones con otras personas?</summary><p>Sí, sin fines comerciales. Indica la autoría, enlaza la licencia, señala si hiciste cambios y comparte tus adaptaciones bajo CC BY-NC-SA 4.0. Quienes lo reciban de ti no necesitan registrarse en este sitio.</p></details>
+<details class="faq-q"><summary>¿Cómo debo citar el material?</summary><p>Por ejemplo: «[Título del material], versión [n]. Programa Cognición en Movimiento (COGNI-move), Facultad de Ciencias de la Rehabilitación, Universidad Andrés Bello. Licencia CC BY-NC-SA 4.0». Si lo adaptaste, agrega «Adaptado por [tu nombre o institución]».</p></details>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">¿Qué es uso no comercial?</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<details class="faq-q"><summary>¿Qué se considera uso comercial?</summary><p>Vender el material o sus adaptaciones, incluirlo en cursos, capacitaciones o servicios pagados, o usarlo en productos o publicaciones con fines de lucro. Estos usos requieren una autorización de la Universidad: escríbenos desde el formulario de contacto con el motivo «Solicitar autorización de uso comercial».</p></details>
+<details class="faq-q"><summary>¿Puedo usar el logo de la Universidad o presentarme como certificado en COGNI-move?</summary><p>No. La licencia no autoriza el uso de las marcas ni de los logos de la Universidad Andrés Bello, más allá de las menciones necesarias para reconocer la autoría. El uso del material tampoco constituye certificación COGNI-move.</p></details>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px">¿Qué datos se registran al descargar?</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<details class="faq-q"><summary>¿Por qué me piden nombre y correo para descargar?</summary><p>Para dejar constancia de cada descarga hecha desde este sitio (trazabilidad). El registro no es una licencia adicional ni limita lo que la licencia CC permite. Los datos se conservan por cinco años y no se usan para enviar publicidad.</p></details>
+<details class="faq-q"><summary>¿Puedo retirar mis datos o mi autorización de contacto?</summary><p>Sí, en cualquier momento, conforme a la política de privacidad de la Universidad Andrés Bello. También puedes escribirnos desde el formulario de contacto con el motivo «Ejercer derechos sobre mis datos personales». Retirar tus datos no afecta los derechos que te otorga la licencia CC.</p></details>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -663,7 +688,7 @@ html{scroll-padding-top:140px}
 <label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">País<select name="pais" autocomplete="country-name" style="font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #B8C2D9; border-radius: 8px"><option>Chile</option><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Colombia</option><option>Ecuador</option><option>España</option><option>México</option><option>Perú</option><option>Uruguay</option><option>Estados Unidos</option><option>Otro</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">Ciudad<input type="text" name="ciudad" maxlength="100" autocomplete="address-level2" style="font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #B8C2D9; border-radius: 8px"></label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">Motivo<select id="motivo" name="motivo" style="font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #B8C2D9; border-radius: 8px"><option>Solicitar información general</option><option>Implementar la estrategia en aula</option><option>Implementar el programa deportivo Sport+EF</option><option>Evaluación y formación cognitivo-motora en adultez</option><option>Solicitar un manual</option><option>Solicitar una jornada o formación</option><option>Proponer el modelo en mi escuela</option><option>Investigación, tesis o colaboración</option><option>Otro</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">Motivo<select id="motivo" name="motivo" style="font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #B8C2D9; border-radius: 8px"><option>Solicitar información general</option><option>Implementar la estrategia en aula</option><option>Implementar el programa deportivo Sport+EF</option><option>Evaluación y formación cognitivo-motora en adultez</option><option>Solicitar un manual</option><option>Solicitar una jornada o formación</option><option>Proponer el modelo en mi escuela</option><option>Investigación, tesis o colaboración</option><option>Solicitar autorización de uso comercial</option><option>Ejercer derechos sobre mis datos personales</option><option>Otro</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">Mensaje<textarea name="mensaje" rows="4" required maxlength="3000" style="font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #B8C2D9; border-radius: 8px"></textarea></label>
 <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px"><input type="checkbox" name="consentimiento" required style="margin-top: 4px">Acepto que la Universidad Andrés Bello use estos datos solo para responder mi solicitud.</label>
 <input type="hidden" name="origen" id="contacto-origen" value="">
@@ -689,7 +714,7 @@ html{scroll-padding-top:140px}
 
 </div>
 
-<!-- ===== Licencia de uso del material descargable · v1.0 ===== -->
+<!-- ===== Licencia CC BY-NC-SA 4.0 y términos de descarga · constancia v2.0 ===== -->
 <style>
 html:has(.lic-dialog[open]){overflow:hidden}
 .lic-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:20px;box-shadow:0 24px 64px rgba(12,22,48,.35);color:#14213D;background:#FFFFFF;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow:hidden}
@@ -759,6 +784,11 @@ html[lang="en-US"] .lic-idioma{display:block}
 .lic-dialog[data-paso="firmar"] .lic-pie{flex:1 1 auto;min-height:0;overflow-y:auto;border-top:0;background:#FFFFFF;padding-top:20px}
 .lic-firma-intro{margin:0 0 16px;font-size:15.5px;color:#3B4763}
 .lic-check-opc{margin-top:14px;padding:12px 14px;border-radius:12px;background:#F2F5FC;font-size:14.5px;color:#3B4763}
+.lic-obl{display:inline-block;margin-right:4px;padding:0 8px;border-radius:999px;background:#14213D;border:1px solid #14213D;font-size:12.5px;font-weight:700;color:#FFFFFF}
+.lic-check-2{margin-top:10px}
+.lic-cc-insignia{height:31px;width:auto;vertical-align:middle;margin-right:8px}
+.lic-cc-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.lic-cc-pie img{height:31px;width:auto;display:block}
 .lic-opc{display:inline-block;margin-right:4px;padding:0 8px;border-radius:999px;background:#FFFFFF;border:1px solid #D5DCEC;font-size:12.5px;font-weight:700;color:#5A6683}
 @media (max-width:600px){
  .lic-dialog{width:calc(100vw - 32px);border-radius:16px;font-size:16px}
@@ -794,8 +824,8 @@ html[lang="en-US"] .lic-idioma{display:block}
  <header class="lic-cab">
   <div>
    <p class="lic-eyebrow">Antes de descargar</p>
-   <h2 id="lic-titulo" class="lic-titulo">Licencia de uso del material</h2>
-   <p class="lic-recurso" id="lic-desc">Vas a descargar <span class="lic-chip"><span data-lic-recurso>Material del programa</span><span aria-hidden="true">·</span><span data-lic-formato></span></span> de forma gratuita, bajo los términos que siguen.</p>
+   <h2 id="lic-titulo" class="lic-titulo">Licencia y condiciones de descarga</h2>
+   <p class="lic-recurso" id="lic-desc">Vas a descargar <span class="lic-chip"><span data-lic-recurso>Material del programa</span><span aria-hidden="true">·</span><span data-lic-formato></span></span> de forma gratuita, bajo licencia CC BY-NC-SA 4.0.</p>
   </div>
   <button type="button" class="lic-cerrar" data-lic-cerrar aria-label="Cerrar sin descargar">×</button>
  </header>
@@ -805,178 +835,98 @@ html[lang="en-US"] .lic-idioma{display:block}
    <section class="lic-card" style="--c:#0F7C6E">
     <h3>Puedes</h3>
     <ul>
-     <li>Descargar el material y guardarlo en tus dispositivos.</li>
-     <li>Usarlo y adaptarlo en tu trabajo pedagógico, deportivo, formativo o de investigación, sin fines comerciales.</li>
-     <li>Imprimir las copias que necesites para aplicar las actividades con tus grupos.</li>
-     <li>Compartirlo con el equipo de tu institución que lo aplica contigo.</li>
+     <li>Descargar, copiar y redistribuir el material en cualquier medio o formato.</li>
+     <li>Adaptarlo, transformarlo y crear a partir de él.</li>
+     <li>Usarlo en tu trabajo pedagógico, deportivo, formativo o de investigación, sin fines comerciales.</li>
+     <li>Compartir tus adaptaciones bajo la misma licencia, CC BY-NC-SA 4.0.</li>
     </ul>
    </section>
-   <section class="lic-card" style="--c:#C2541C">
-    <h3>No puedes</h3>
+   <section class="lic-card" style="--c:#B04A17">
+    <h3>Con estas condiciones</h3>
     <ul>
-     <li>Venderlo, ni publicarlo en sitios web, redes sociales o repositorios.</li>
-     <li>Usarlo para ofrecer cursos, capacitaciones o servicios pagados.</li>
-     <li>Quitar la autoría, los créditos o la mención a la Universidad Andrés Bello.</li>
-     <li>Presentarlo como método diagnóstico, clínico o terapéutico.</li>
+     <li>Reconocer la autoría (Universidad Andrés Bello, programa COGNI-move), enlazar la licencia e indicar si hiciste cambios.</li>
+     <li>No usarlo con fines comerciales sin autorización de la Universidad.</li>
+     <li>No usar las marcas o logos de la Universidad ni presentarlo como certificación COGNI-move.</li>
+     <li>No agregar condiciones que impidan a otros hacer lo que la licencia permite.</li>
     </ul>
    </section>
   </div>
   <p class="lic-nota">Ten presente que el material se entrega tal cual. La seguridad de las actividades y el resguardo de los datos de quienes participan son responsabilidad de quien las aplica.</p>
-  <p class="lic-aviso">Este resumen facilita la lectura y no reemplaza el texto de la licencia, que se presenta a continuación.</p>
+  <p class="lic-aviso"><img src="/img/cc-by-nc-sa.svg" alt="Licencia CC BY-NC-SA 4.0" class="lic-cc-insignia" width="89" height="31"> Este resumen no reemplaza el <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener license">resumen oficial de la licencia</a> ni su <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es" target="_blank" rel="noopener">texto legal</a>, publicados por Creative Commons, ni los términos y condiciones de descarga que siguen.</p>
 
-  <p class="lic-idioma" lang="en-US" translate="no">The full license below is available in Spanish only. The Spanish text is the legally binding version and the one you sign; the summary above is provided for convenience.</p>
+  <p class="lic-idioma" lang="en-US" translate="no">The terms below are available in Spanish only, and the Spanish text is the version you sign. The CC BY-NC-SA 4.0 license itself is available in English at creativecommons.org.</p>
   <article class="lic-texto" data-lic-texto>
-   <h2>Licencia de uso del material descargable del programa Cognición en Movimiento</h2>
-   <p class="lic-sub">Licencia de usuario final sobre obra protegida por derecho de autor (Ley N° 17.336) · Universidad Andrés Bello · Versión 1.0, noviembre de 2026</p>
+   <h2>Términos y condiciones de descarga de los materiales del Programa Cognición en Movimiento (COGNI-move)</h2>
+   <p class="lic-sub">Constancia electrónica de descarga · Universidad Andrés Bello · Versión 2.0, diciembre de 2026</p>
 
    <h3>Título uno. Condiciones particulares</h3>
    <dl class="lic-tabla">
-    <dt>Licenciante</dt>
-    <dd>Universidad Andrés Bello (en adelante, “la Universidad”), titular de los derechos patrimoniales sobre el Material, que actúa a través del programa Cognición en Movimiento (COGNI-move) de la Facultad de Ciencias de la Rehabilitación.</dd>
+    <dt>Titular de los materiales</dt>
+    <dd>Universidad Andrés Bello (UNAB), a través del Programa Cognición en Movimiento (COGNI-move), Facultad de Ciencias de la Rehabilitación.</dd>
     <dt>Persona Usuaria</dt>
-    <dd>La persona natural mayor de edad que acepta esta licencia en el sitio web del programa, ya sea a título personal o para el uso del Material en la institución en que se desempeña (en adelante, “la Persona Usuaria”).</dd>
+    <dd>Persona que descarga el Material desde el sitio web del Programa y suscribe esta constancia con su nombre y correo electrónico.</dd>
     <dt>Material</dt>
-    <dd>El recurso descargable identificado en la ventana de descarga al momento de la aceptación, junto con sus instrucciones y contenidos complementarios (en adelante, “el Material”). A la fecha de esta versión, comprende la Plantilla de ficha de actividad en aula, en formato Word. La licencia se aplicará en iguales términos a los recursos que la Universidad habilite en el futuro en el sitio web, tales como manuales, fichas de actividades, sistemas de códigos y formatos de registro y evaluación, cuando su descarga se sujete a la aceptación de esta misma versión.</dd>
-    <dt>Categoría de la obra</dt>
-    <dd>Obra escrita y material docente, conforme al artículo 3° N° 1 de la Ley N° 17.336 sobre Propiedad Intelectual.</dd>
-    <dt>Modalidad de entrega</dt>
-    <dd>Descarga digital desde el sitio web del programa, para su almacenamiento, lectura, impresión y edición en los dispositivos de la Persona Usuaria.</dd>
-    <dt>Tipo de licencia</dt>
-    <dd>Licencia de usuario final no exclusiva, intransferible, no sublicenciable y gratuita. Constituye una autorización de uso en los términos del artículo 20 de la Ley N° 17.336 y no importa cesión de derechos patrimoniales ni morales.</dd>
-    <dt>Finalidad autorizada</dt>
-    <dd>Uso educativo, pedagógico, deportivo, formativo o de investigación, sin fines comerciales, en la práctica profesional de la Persona Usuaria o en la institución en que se desempeña, tal como establecimientos educacionales, jardines infantiles, talleres y clubes deportivos u otras instituciones análogas.</dd>
+    <dd>Recurso identificado al momento de la descarga, con indicación de su título y versión.</dd>
+    <dt>Licencia aplicable</dt>
+    <dd>Creative Commons Atribución–NoComercial–CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0).</dd>
+    <dt>Derechos de utilización</dt>
+    <dd>Descarga, reproducción, distribución, utilización y adaptación de los materiales para fines no comerciales, con reconocimiento de autoría y obligación de compartir las adaptaciones difundidas bajo la misma licencia o una compatible.</dd>
+    <dt>Uso comercial</dt>
+    <dd>Requiere autorización independiente de los titulares de los derechos correspondientes, que puede solicitarse a través del formulario de contacto del sitio web.</dd>
     <dt>Territorio</dt>
     <dd>Mundial.</dd>
     <dt>Precio</dt>
-    <dd>Gratuito. La gratuidad de esta licencia no constituye oferta ni promesa respecto de las condiciones de una eventual autorización más amplia, ni de los servicios de formación y acompañamiento que ofrece el programa.</dd>
+    <dd>Gratuito.</dd>
     <dt>Vigencia</dt>
-    <dd>Indefinida, desde la aceptación digital y hasta su término conforme a la Cláusula Décima Primera.</dd>
-    <dt>Atribución</dt>
-    <dd>“[Título del recurso]. Programa Cognición en Movimiento (COGNI-move), Facultad de Ciencias de la Rehabilitación, Universidad Andrés Bello.” Tratándose de productos del programa Sport+EF, se agregará: “Desarrollado en el proyecto FONDECYT de Iniciación en Investigación 2024, Folio 11240068, financiado por la Agencia Nacional de Investigación y Desarrollo, ANID.”</dd>
-    <dt>Comunicaciones</dt>
-    <dd>A través del formulario de la sección Contacto del sitio web del programa o del canal institucional que la Universidad informe en él.</dd>
-    <dt>Jerarquía</dt>
-    <dd>En caso de contradicción entre el Título Uno y el Título Dos, prevalecerá el Título Uno.</dd>
+    <dd>Conforme a los términos oficiales de CC BY-NC-SA 4.0.</dd>
+    <dt>Finalidad del registro</dt>
+    <dd>Dejar constancia de las descargas directas realizadas en el sitio web (trazabilidad).</dd>
+    <dt>Conservación de los datos</dt>
+    <dd>Cinco años desde la fecha de la descarga.</dd>
    </dl>
 
    <h3>Título dos. Condiciones generales</h3>
 
-   <h4>Cláusula Primera. Definiciones</h4>
-   <p>Además de los términos definidos en el Título Uno, para efectos de esta licencia se entenderá por:</p>
+   <h4>Cláusula Primera. Licencia de uso</h4>
+   <p>Los materiales se distribuyen bajo la licencia CC BY-NC-SA 4.0, que permite su utilización, reproducción, adaptación y distribución para fines no comerciales, siempre que se reconozca la autoría y que las adaptaciones compartidas mantengan las condiciones de CompartirIgual.</p>
+   <p>Los derechos y obligaciones de los usuarios se rigen por el texto oficial de la licencia, disponible en https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es</p>
+
+   <h4>Cláusula Segunda. Objeto de la constancia electrónica</h4>
+   <p>La presente constancia tiene por finalidad dejar registro de la descarga y del conocimiento de las condiciones de utilización del Material. Su aceptación no constituye una licencia adicional ni establece restricciones distintas de las previstas en CC BY-NC-SA 4.0.</p>
+
+   <h4>Cláusula Tercera. Tratamiento de datos personales</h4>
+   <p>La descarga directa desde el sitio web requiere indicar nombre y correo electrónico y autorizar su tratamiento para dejar constancia del Material descargado, su versión y la fecha y hora de la descarga. Estos datos se utilizarán exclusivamente para la trazabilidad de las descargas y se conservarán por cinco años desde la fecha de la descarga.</p>
+   <p>El contacto posterior para invitar a la Persona Usuaria a responder encuestas voluntarias sobre la implementación e impacto de los materiales es opcional y requiere un consentimiento separado.</p>
+   <p>Las autorizaciones podrán revocarse en cualquier momento, sin afectar los derechos CC adquiridos, conforme al procedimiento definido en la Política de Privacidad de la Universidad (https://www.unab.cl/politicas-de-privacidad/), que informa además los canales para ejercer los derechos que reconoce la normativa vigente.</p>
+
+   <h4>Cláusula Cuarta. Marcas y certificaciones</h4>
+   <p>La descarga, utilización, modificación o distribución del Material no confiere autorización para utilizar las marcas, logotipos o signos distintivos de la Universidad Andrés Bello, salvo las menciones necesarias para reconocer la autoría y procedencia de los materiales.</p>
+   <p>Las marcas de certificación profesional e institucional COGNI-move permanecerán completamente separadas de este procedimiento. El uso de los materiales no constituye certificación ni confiere derechos sobre los respectivos sellos, sujetos a sus reglamentos y autorizaciones específicos.</p>
+
+   <h4>Cláusula Quinta. Constancia y firma electrónica</h4>
+   <p>La descarga directa desde el sitio web UNAB requerirá la suscripción electrónica de una constancia que identifique a la Persona Usuaria, el Material descargado y su versión, la fecha y hora y las declaraciones efectuadas. La suscripción se registrará con un identificador o código de verificación.</p>
+   <p>La constancia acredita exclusivamente los antecedentes registrados y no condiciona los derechos que CC BY-NC-SA 4.0 reconoce a quienes reciban legítimamente los materiales, incluidos sus receptores posteriores.</p>
+
+   <h3>Declaraciones de la Persona Usuaria</h3>
    <ul>
-    <li>Equipo Autorizado: los integrantes de la institución en que se desempeña la Persona Usuaria, tales como docentes, educadoras, entrenadores o profesionales de apoyo, que participan junto a ella en la aplicación del Material.</li>
-    <li>Participantes: las personas con quienes se aplican las actividades, tales como párvulos, estudiantes o deportistas.</li>
-    <li>Adaptación: toda modificación, ajuste o complemento del Material que realice la Persona Usuaria para aplicarlo en su contexto, como completar una plantilla o ajustar consignas, variantes, niveles de dificultad, materiales o tiempos.</li>
-    <li>Contenido Propio: los textos, actividades, observaciones y demás información de autoría de la Persona Usuaria que ésta incorpore al Material, con exclusión de los elementos del propio Material.</li>
-    <li>Sitio web: el sitio del programa Cognición en Movimiento en que la Universidad pone a disposición el Material.</li>
-    <li>Datos Personales: toda información relativa a una persona natural identificada o identificable, en los términos de la Ley N° 19.628 y de la Ley N° 21.719.</li>
-   </ul>
-
-   <h4>Cláusula Segunda. Objeto y alcance de la licencia</h4>
-   <p>La Universidad otorga a la Persona Usuaria una licencia de usuario final sobre el Material, en las condiciones del Título Uno, que la faculta, dentro de la finalidad autorizada, para:</p>
-   <ol type="a">
-    <li>Descargar el Material y almacenarlo en sus dispositivos.</li>
-    <li>Reproducirlo en las copias digitales e impresas necesarias para su aplicación, incluidas las que entregue a los Participantes, a sus familias o al Equipo Autorizado como parte de las actividades.</li>
-    <li>Realizar Adaptaciones para su uso en su contexto, conforme a la Cláusula Sexta.</li>
-    <li>Exhibirlo o proyectarlo en las sesiones de clase, entrenamiento o formación interna que conduzca con sus Participantes o con el Equipo Autorizado.</li>
-    <li>Compartirlo con el Equipo Autorizado, cuyos integrantes deberán respetar estos términos. La Persona Usuaria responderá del uso que dicho equipo haga del Material.</li>
-   </ol>
-   <p>Todo derecho no otorgado expresamente queda reservado a la Universidad. No se entenderá concedida autorización alguna en forma implícita, por tolerancia o por la sola descarga del Material.</p>
-
-   <h4>Cláusula Tercera. Usos no autorizados</h4>
-   <p>Salvo autorización previa y por escrito de la Universidad, la Persona Usuaria no podrá, directa ni indirectamente:</p>
-   <ul>
-    <li>Vender, arrendar, sublicenciar, ceder o distribuir el Material o sus Adaptaciones, a título oneroso o gratuito, fuera del Equipo Autorizado.</li>
-    <li>Publicar el Material o sus Adaptaciones, o ponerlos a disposición del público en sitios web, redes sociales, plataformas educativas abiertas, repositorios u otros medios. Sí podrá compartir el enlace al sitio web del programa.</li>
-    <li>Utilizar el Material para ofrecer cursos, capacitaciones, asesorías u otros servicios remunerados a terceros, o incorporarlo en productos, programas o publicaciones comerciales.</li>
-    <li>Presentar el Material como propio, presentar sus Adaptaciones como material oficial del programa o de la Universidad, o sugerir respaldo, certificación o patrocinio de ésta.</li>
-    <li>Remover, alterar u ocultar avisos de derecho de autor, menciones de autoría, créditos institucionales, logotipos o la mención al financiamiento.</li>
-    <li>Usar el nombre, las marcas o los logotipos de la Universidad o del programa con fines distintos de la atribución prevista en la Cláusula Séptima.</li>
-    <li>Presentar o utilizar el Material como método diagnóstico, clínico o terapéutico.</li>
-    <li>Extraer de forma sistemática o automatizada contenidos del Material o del sitio web, incluido su uso para entrenar modelos de inteligencia artificial.</li>
-    <li>Utilizar el Material con fines ilícitos o que vulneren derechos de terceros, en especial de niñas, niños y adolescentes.</li>
-   </ul>
-
-   <h4>Cláusula Cuarta. Excepciones legales</h4>
-   <p>Nada de lo dispuesto en esta licencia restringe las excepciones y limitaciones al derecho de autor establecidas en el Título III de la Ley N° 17.336, en cuanto resulten aplicables. En particular, la Persona Usuaria conserva el derecho a citar fragmentos breves del Material con fines de crítica, ilustración, enseñanza e investigación, mencionando su fuente, título y autor, conforme al artículo 71 B de dicha ley. El ejercicio legítimo de estas excepciones no constituirá incumplimiento de la licencia.</p>
-
-   <h4>Cláusula Quinta. Propiedad intelectual y derechos morales</h4>
-   <p>Los derechos patrimoniales sobre el Material pertenecen a la Universidad. Esta licencia no transfiere a la Persona Usuaria derecho alguno de propiedad intelectual o industrial distinto del derecho de uso expresamente concedido, ni derechos sobre las marcas, nombres o logotipos de la Universidad o del programa.</p>
-   <p>Los derechos morales de los autores del Material, en especial los de paternidad e integridad reconocidos en el artículo 14 de la Ley N° 17.336, son inalienables conforme al artículo 16 de la misma ley. La Persona Usuaria se obliga a respetarlos, absteniéndose de omitir o alterar la mención de autoría y de realizar modificaciones que perjudiquen el honor o la reputación de los autores.</p>
-   <p>La Universidad podrá otorgar otras licencias sobre el Material, utilizarlo por sí o a través de terceros, y modificarlo o retirarlo del sitio web en cualquier momento.</p>
-
-   <h4>Cláusula Sexta. Adaptaciones y Contenido Propio</h4>
-   <p>El Contenido Propio que la Persona Usuaria incorpore al Material le pertenece. Los derechos de la Universidad sobre los elementos del Material incorporados en una Adaptación subsisten íntegramente.</p>
-   <p>Las Adaptaciones que incorporen elementos del Material sólo podrán utilizarse dentro de la finalidad autorizada y del Equipo Autorizado, y no podrán publicarse ni distribuirse a terceros sin autorización previa y por escrito de la Universidad.</p>
-   <p>La Persona Usuaria podrá describir la experiencia de aplicación del Material en tesis, artículos, ponencias o presentaciones, citarlo conforme a la Cláusula Séptima e incluir fragmentos breves en los términos de la Cláusula Cuarta. La reproducción íntegra de fichas, plantillas o manuales en dichas obras requerirá autorización de la Universidad.</p>
-   <p>Si la Persona Usuaria comparte voluntariamente con el equipo del programa sus Adaptaciones, comentarios o sugerencias, otorga a la Universidad una licencia gratuita, no exclusiva, de alcance mundial y por el plazo de protección legal, para usarlos, reproducirlos y adaptarlos con el fin de mejorar el modelo y sus materiales, con mención de su autoría cuando se publiquen en forma identificable. La Persona Usuaria no incluirá en ellos Datos Personales de los Participantes.</p>
-
-   <h4>Cláusula Séptima. Atribución y avisos</h4>
-   <p>La Persona Usuaria conservará íntegros los avisos de derecho de autor, menciones de autoría, créditos institucionales y referencias al financiamiento incorporados al Material, en toda copia que realice. Cuando cite el Material o difunda resultados obtenidos con él, utilizará la fórmula de atribución del Título Uno. Las Adaptaciones indicarán “Adaptado de” seguido de dicha fórmula, y dejarán constancia de que fueron modificadas por la Persona Usuaria.</p>
-
-   <h4>Cláusula Octava. Naturaleza del Material y responsabilidad en su aplicación</h4>
-   <p>El Material es un recurso de apoyo pedagógico y deportivo basado en el modelo Cognición en Movimiento. No constituye un método diagnóstico, clínico ni terapéutico, ni reemplaza el juicio profesional de quien lo aplica.</p>
-   <p>Corresponde a la Persona Usuaria, y en su caso a la institución en que se desempeña:</p>
-   <ul>
-    <li>Ajustar las actividades a la edad, el nivel, las condiciones de salud y las necesidades de los Participantes.</li>
-    <li>Verificar la seguridad del espacio y de los materiales, y asegurar una supervisión adecuada durante toda la actividad.</li>
-    <li>Dosificar la intensidad física y el desafío cognitivo de acuerdo con las características del grupo.</li>
-    <li>Observar las normas de buen trato y de protección de niñas, niños y adolescentes, y obtener las autorizaciones institucionales y familiares que correspondan.</li>
-   </ul>
-   <p>El Material está diseñado para ser aplicado por profesionales con el perfil indicado en cada recurso. El programa ofrece formación y acompañamiento a través de la sección Contacto del sitio web.</p>
-
-   <h4>Cláusula Novena. Entrega tal cual, actualizaciones y soporte</h4>
-   <p>El Material se entrega tal cual. La Universidad no garantiza resultados específicos en el aprendizaje, las funciones ejecutivas o el desempeño de los Participantes, ni la aptitud del Material para un fin particular.</p>
-   <p>La Universidad no está obligada a prestar soporte ni a actualizar el Material. Podrá modificar, reemplazar o retirar recursos del sitio web sin que ello afecte las copias descargadas lícitamente, las que podrán seguir utilizándose conforme a la versión de la licencia aceptada, salvo su término. Los servicios de formación y acompañamiento se rigen por acuerdos separados.</p>
-
-   <h4>Cláusula Décima. Limitación de responsabilidad e indemnidad</h4>
-   <p>En la medida permitida por la ley, la Universidad no responderá por daños derivados del uso, la Adaptación o la aplicación del Material por la Persona Usuaria, el Equipo Autorizado o terceros, salvo dolo o culpa grave de la Universidad.</p>
-   <p>La Persona Usuaria mantendrá indemne a la Universidad frente a reclamaciones de terceros que deriven de un uso del Material contrario a esta licencia. Lo anterior no limita los derechos irrenunciables que la ley reconozca a la Persona Usuaria.</p>
-
-   <h4>Cláusula Décima Primera. Vigencia y término</h4>
-   <p>La licencia tiene vigencia indefinida desde su aceptación. La Persona Usuaria podrá ponerle término en cualquier momento, cesando el uso del Material y eliminando las copias bajo su control.</p>
-   <p>La Universidad podrá poner término anticipado a esta licencia en cualquier momento y sin expresión de causa, mediante aviso publicado en el sitio web o comunicado a la Persona Usuaria cuando disponga de sus datos de contacto, con una antelación mínima de treinta (30) días corridos. Este término no dará derecho a indemnización alguna.</p>
-   <p>La licencia terminará de pleno derecho, sin necesidad de aviso, si la Persona Usuaria utiliza el Material fuera del alcance autorizado o infringe la Cláusula Tercera, sin perjuicio de las acciones civiles y penales que correspondan a la Universidad conforme a la Ley N° 17.336.</p>
-   <p>Terminada la licencia, la Persona Usuaria cesará todo uso del Material y eliminará las copias digitales e impresas bajo su control. Podrá conservar su Contenido Propio y los registros generados en actividades ya realizadas, por el plazo y para los fines que exija la normativa aplicable. Sobrevivirán las cláusulas de propiedad intelectual y derechos morales, atribución, limitación de responsabilidad, indemnidad, protección de datos personales, y ley aplicable, domicilio y jurisdicción.</p>
-
-   <h4>Cláusula Décima Segunda. Protección de datos personales</h4>
-   <p>La Universidad, como responsable del tratamiento, tratará únicamente los Datos Personales que el sitio web registre para dejar constancia de la aceptación, esto es, el nombre y la dirección de correo electrónico que indique al descargar, la fecha y hora, la versión de la licencia, el recurso descargado y un identificador técnico de la sesión, y aquellos que la Persona Usuaria entregue voluntariamente a través del formulario de contacto. El nombre y el correo electrónico se solicitan solo con fines de registro interno de la aceptación y para emitir la copia firmada de la licencia, y no se utilizarán para envíos promocionales. Estos datos se utilizarán exclusivamente para gestionar la licencia y acreditar su aceptación, enviar la copia firmada de la licencia cuando la Persona Usuaria lo solicite, elaborar estadísticas agregadas de uso del Material, responder las solicitudes que la Persona Usuaria formule y cumplir obligaciones legales. Cualquier otra finalidad requerirá su consentimiento separado. No se comunicarán a terceros, salvo obligación legal o proveedores tecnológicos que actúen por encargo de la Universidad con resguardos equivalentes.</p>
-   <p>La Persona Usuaria podrá ejercer sus derechos de acceso, rectificación, supresión, oposición y los demás que reconozca la normativa vigente, a través del canal de comunicaciones indicado en el Título Uno.</p>
-   <p>Cuando la Persona Usuaria utilice el Material para registrar información de los Participantes, ella o la institución en que se desempeña actuará como responsable de dicho tratamiento, y deberá asegurar una base de licitud, informar a los titulares, contar con la autorización de padres, madres o representantes legales cuando se trate de niñas, niños y adolescentes, resguardar su interés superior, limitar los datos a lo estrictamente necesario y adoptar medidas de seguridad adecuadas. La Universidad no accede a esa información ni actúa como responsable ni como encargada de su tratamiento, salvo convenio separado y expreso, como ocurre en los proyectos de investigación sujetos a consentimiento informado y a evaluación ético-científica. La Persona Usuaria no enviará datos de los Participantes al equipo del programa sin una base legal y un acuerdo previo.</p>
-   <p>Las Partes se obligan a cumplir la Ley N° 19.628 sobre Protección de la Vida Privada y, desde su entrada en vigencia, la Ley N° 21.719 sobre Protección y Tratamiento de los Datos Personales, junto con la demás normativa aplicable.</p>
-
-   <h4>Cláusula Décima Tercera. Ley aplicable, domicilio y jurisdicción</h4>
-   <p>Esta licencia se rige por las leyes de la República de Chile. Las Partes procurarán resolver de buena fe, a través del canal de comunicaciones del Título Uno, cualquier dificultad derivada de su interpretación o cumplimiento.</p>
-   <p>Para todos los efectos de esta licencia, las Partes fijan su domicilio en la comuna y ciudad de Santiago y se someten a la competencia de sus tribunales ordinarios de justicia, sin perjuicio de los derechos irrenunciables que la Ley N° 19.496 sobre Protección de los Derechos de los Consumidores reconozca a la Persona Usuaria, cuando resulte aplicable.</p>
-
-   <h4>Cláusula Décima Cuarta. Aceptación digital y constancia</h4>
-   <p>Esta licencia es ofrecida por la Universidad y se perfecciona cuando la Persona Usuaria indica su nombre completo y su correo electrónico, marca la casilla de aceptación y presiona el botón “Firmar y descargar”. Estos actos constituyen su firma electrónica, que tendrá pleno valor conforme a la Ley N° 19.799 sobre Documentos Electrónicos, Firma Electrónica y Servicios de Certificación de dicha Firma. Al aceptar, la Persona Usuaria declara ser mayor de edad y haber leído y comprendido la totalidad de estos términos.</p>
-   <p>La constancia de la aceptación quedará asociada a la versión de la licencia vigente al momento de cada descarga, al nombre y al correo electrónico indicados, y a la fecha y hora del servidor del sitio web. Una vez firmada, la Persona Usuaria podrá descargar una copia de la licencia con su nombre, la fecha y hora de la firma y un código de verificación, o solicitar su envío al correo electrónico indicado. La Universidad conservará una copia de igual contenido.</p>
-
-   <h4>Cláusula Décima Quinta. Disposiciones generales</h4>
-   <ul>
-    <li>Acuerdo completo. Esta licencia constituye el acuerdo completo entre las Partes respecto de su objeto.</li>
-    <li>Versiones. La Universidad podrá publicar nuevas versiones de esta licencia, que regirán para las descargas posteriores. Para el Material ya descargado continuará rigiendo la versión aceptada, salvo que la Persona Usuaria acepte la nueva.</li>
-    <li>Nulidad parcial. La nulidad o ineficacia de alguna disposición no afectará la validez de las restantes.</li>
-    <li>Tolerancia. La tolerancia de una Parte frente a un incumplimiento no constituirá renuncia a sus derechos.</li>
-    <li>Cesión. La Persona Usuaria no podrá ceder esta licencia sin consentimiento previo y por escrito de la Universidad.</li>
-    <li>Relación entre las Partes. Esta licencia no crea sociedad, mandato, relación laboral ni convenio de colaboración institucional. La participación de una institución como colaboradora del programa requiere un acuerdo separado.</li>
-    <li>Capacidad. Sólo podrán aceptar esta licencia personas naturales mayores de edad. Las personas menores de edad requerirán la intervención de su representante legal.</li>
+    <li>Declaración de conocimiento y aceptación (requerida para la descarga directa): «Sé que este material se distribuye bajo la licencia CC BY-NC-SA 4.0 y acepto los términos y condiciones de descarga.»</li>
+    <li>Consentimiento para el registro (requerido para la descarga directa): «Autorizo que se registren mi nombre y correo para dejar constancia de esta descarga. Puedo retirar esta autorización cuando quiera, sin perder los derechos que me da la licencia.»</li>
+    <li>Consentimiento para contacto posterior (opcional): «Acepto que la Universidad Andrés Bello me invite por correo a responder encuestas voluntarias sobre el uso e impacto de este material. Puedo retirarlo cuando quiera.»</li>
    </ul>
   </article>
  </div>
 
  <footer class="lic-pie">
   <div id="licencia-leer" class="lic-pie-leer">
-   <p class="lic-hint">Lee la licencia completa. Para descargar, continúa a la firma.</p>
+   <p class="lic-hint">Lee el resumen y los términos. Para descargar, continúa al registro.</p>
    <div class="lic-acciones">
-    <button type="button" class="lic-btn lic-btn-pri" id="licencia-continuar">Continuar a la firma →</button>
+    <button type="button" class="lic-btn lic-btn-pri" id="licencia-continuar">Continuar a la descarga →</button>
     <button type="button" class="lic-btn lic-btn-sec" data-lic-cerrar>Cancelar</button>
-    <button type="button" class="lic-copia" id="licencia-copia">Guardar el texto de la licencia (PDF)</button>
+    <button type="button" class="lic-copia" id="licencia-copia">Guardar los términos (PDF)</button>
    </div>
   </div>
   <div id="licencia-form" hidden>
-   <p class="lic-firma-intro">Vas a firmar electrónicamente la Licencia de uso del material (versión 1.0). Si quieres revisarla otra vez, vuelve a la licencia antes de firmar.</p>
+   <p class="lic-firma-intro">Vas a firmar electrónicamente la constancia de descarga (versión 2.0). Si quieres revisar los términos otra vez, vuelve atrás antes de firmar.</p>
    <div class="lic-campos">
     <div class="lic-correo">
      <label for="licencia-nombre">Nombre completo <span class="lic-req">(obligatorio)</span></label>
@@ -987,19 +937,20 @@ html[lang="en-US"] .lic-idioma{display:block}
      <input type="email" id="licencia-correo" autocomplete="email" inputmode="email" maxlength="254" required placeholder="nombre@institucion.cl" aria-describedby="licencia-datos-ayuda">
     </div>
    </div>
-   <p id="licencia-datos-ayuda" class="lic-ayuda">Tu nombre y correo se solicitan solo con fines de registro interno y para emitir tu copia firmada de la licencia. No los usaremos para enviarte publicidad ni los compartiremos con terceros.</p>
-   <label class="lic-check"><input type="checkbox" id="licencia-acepto"> <span>Declaro ser mayor de edad, haber leído la Licencia de uso del material (versión 1.0), aceptar sus términos, incluida la cláusula de protección de datos personales, y firmarla electrónicamente con mi nombre.</span></label>
-   <label class="lic-check lic-check-opc"><input type="checkbox" id="licencia-seguimiento"> <span><span class="lic-opc">Opcional</span> Autorizo al equipo de investigación del programa Cognición en Movimiento (Universidad Andrés Bello) a contactarme por correo electrónico con fines de seguimiento del impacto de la iniciativa. No es necesario para descargar y puedo retirar esta autorización en cualquier momento a través del formulario de contacto.</span></label>
+   <p id="licencia-datos-ayuda" class="lic-ayuda">Tu nombre y correo se usan solo para dejar constancia de la descarga y se conservan por cinco años. No los usaremos para enviarte publicidad. Puedes revocar tu autorización según la <a href="https://www.unab.cl/politicas-de-privacidad/" target="_blank" rel="noopener">política de privacidad de la Universidad Andrés Bello</a>.</p>
+   <label class="lic-check"><input type="checkbox" id="licencia-acepto"> <span><span class="lic-obl">Requisito</span> Sé que este material se distribuye bajo la licencia CC BY-NC-SA 4.0 y acepto los términos y condiciones de descarga.</span></label>
+   <label class="lic-check lic-check-2"><input type="checkbox" id="licencia-datos"> <span><span class="lic-obl">Requisito</span> Autorizo que se registren mi nombre y correo para dejar constancia de esta descarga. Puedo retirar esta autorización cuando quiera, sin perder los derechos que me da la licencia.</span></label>
+   <label class="lic-check lic-check-opc"><input type="checkbox" id="licencia-seguimiento"> <span><span class="lic-opc">Opcional</span> Acepto que la Universidad Andrés Bello me invite por correo a responder encuestas voluntarias sobre el uso e impacto de este material. Puedo retirarlo cuando quiera.</span></label>
    <div class="lic-acciones">
-    <button type="button" class="lic-btn lic-btn-pri" id="licencia-descargar" disabled>Firmar y descargar</button>
-    <button type="button" class="lic-btn lic-btn-sec" data-lic-volver>← Volver a la licencia</button>
+    <button type="button" class="lic-btn lic-btn-pri" id="licencia-descargar" disabled>Registrar mi descarga</button>
+    <button type="button" class="lic-btn lic-btn-sec" data-lic-volver>← Volver a los términos</button>
    </div>
   </div>
   <div id="licencia-firmada" class="lic-firmada" hidden>
-   <p class="lic-firmada-titulo">✓ Licencia firmada y descarga iniciada</p>
+   <p class="lic-firmada-titulo">✓ Registro de descarga realizado</p>
    <p id="licencia-firmada-detalle" class="lic-firmada-detalle"></p>
    <div class="lic-acciones">
-    <button type="button" class="lic-btn lic-btn-pri" id="licencia-pdf">↓ Descargar licencia firmada (PDF)</button>
+    <button type="button" class="lic-btn lic-btn-pri" id="licencia-pdf">↓ Descargar constancia (PDF)</button>
     <button type="button" class="lic-btn lic-btn-sec" id="licencia-enviar">Enviar copia a mi correo</button>
     <button type="button" class="lic-btn lic-btn-sec" data-lic-cerrar>Cerrar</button>
    </div>
@@ -1027,8 +978,8 @@ html[lang="en-US"] .lic-idioma{display:block}
   if(idioma==='es'||!dic||s==null)return s;
   var k=norm(s);
   if(dic[k])return dic[k];
-  var m=k.match(/^Te enviamos la licencia firmada a (\S+)\. Si no la ves en unos minutos, revisa la carpeta de spam\.$/);
-  if(m&&idioma==='en')return 'We sent the signed license to '+m[1]+". If you don't see it within a few minutes, check your spam folder.";
+  var m=k.match(/^Te enviamos la copia firmada a (\S+)\. Si no la ves en unos minutos, revisa la carpeta de spam\.$/);
+  if(m&&idioma==='en')return 'We sent the signed copy to '+m[1]+". If you don't see it within a few minutes, check your spam folder.";
   return s;
  }
  window.cmT=t;
@@ -1150,10 +1101,11 @@ html[lang="en-US"] .lic-idioma{display:block}
 })();
 (function(){
  var T=function(s){return window.cmT?window.cmT(s):s;};
- var VERSION='1.0';
+ var VERSION='2.0';
  var dlg=document.getElementById('licencia-material');
  if(!dlg||typeof dlg.showModal!=='function')return;
  var chk=document.getElementById('licencia-acepto');
+ var chkDatos=document.getElementById('licencia-datos');
  var seg=document.getElementById('licencia-seguimiento');
  var leer=document.getElementById('licencia-leer');
  var bContinuar=document.getElementById('licencia-continuar');
@@ -1177,7 +1129,7 @@ html[lang="en-US"] .lic-idioma{display:block}
  function estado(txt,ok){est.textContent=T(txt||'');est.className='lic-estado'+(txt?(ok?' ok':' error'):'');}
  function nombreLimpio(){return nombre.value.replace(/\s+/g,' ').trim();}
  function nombreValido(){var v=nombreLimpio();return v.length>=3&&v.length<=100&&NOMBRE_RE.test(v);}
- function actualizarBoton(){btn.disabled=enCurso||!chk.checked||!nombreValido()||!correo.value.trim()||!correo.checkValidity();}
+ function actualizarBoton(){btn.disabled=enCurso||!chk.checked||!chkDatos.checked||!nombreValido()||!correo.value.trim()||!correo.checkValidity();}
  function mostrarFirmada(si){form.hidden=si; firmada.hidden=!si;}
  /* Paso 1 (leer): texto de la licencia con un pie mínimo. Paso 2 (firmar): solo el formulario de firma. */
  function paso(p){
@@ -1199,7 +1151,7 @@ html[lang="en-US"] .lic-idioma{display:block}
   dlg.querySelector('[data-lic-recurso]').textContent=T(actual.recurso);
   dlg.querySelector('[data-lic-formato]').textContent=actual.formato;
   firma=null; detalle=null; bEnviar.disabled=false;
-  chk.checked=false; seg.checked=false; actualizarBoton();
+  chk.checked=false; chkDatos.checked=false; seg.checked=false; actualizarBoton();
   dlg.setAttribute('data-paso','leer'); leer.hidden=false; form.hidden=true; firmada.hidden=true; estado('');
   dlg.showModal(); scrollLectura=0; cuerpo.scrollTop=0; dlg.scrollTop=0;
  }
@@ -1208,6 +1160,7 @@ html[lang="en-US"] .lic-idioma{display:block}
   a.addEventListener('click',function(e){e.preventDefault();abrir(a);});
  });
  chk.addEventListener('change',actualizarBoton);
+ chkDatos.addEventListener('change',actualizarBoton);
  bContinuar.addEventListener('click',function(){paso('firmar');});
  dlg.querySelectorAll('[data-lic-volver]').forEach(function(b){b.addEventListener('click',function(){paso('leer');});});
  nombre.addEventListener('input',function(){nombre.setCustomValidity('');actualizarBoton();});
@@ -1226,8 +1179,8 @@ html[lang="en-US"] .lic-idioma{display:block}
  function pintarDetalle(){
   if(!detalle)return;
   document.getElementById('licencia-firmada-detalle').textContent=window.cmIdioma&&cmIdioma()==='en'
-   ?'Signed by '+detalle.nombre+' on '+fechaChile(detalle.fecha)+' (Chile time). Verification code: '+detalle.cod+'. Save your copy or have it emailed to you.'
-   :'Firmada por '+detalle.nombre+' el '+fechaChile(detalle.fecha)+' (hora de Chile). Código de verificación: '+detalle.cod+'. Guarda tu copia o recíbela por correo.';
+   ?'Record signed by '+detalle.nombre+' on '+fechaChile(detalle.fecha)+' (Chile time). Verification code: '+detalle.cod+'. Save your copy or have it emailed to you.'
+   :'Constancia firmada por '+detalle.nombre+' el '+fechaChile(detalle.fecha)+' (hora de Chile). Código de verificación: '+detalle.cod+'. Guarda tu copia o recíbela por correo.';
  }
  document.addEventListener('cm:idioma',function(){pintarDetalle(); if(actual)dlg.querySelector('[data-lic-recurso]').textContent=T(actual.recurso);});
  function fallo(msg){var e=new Error(msg);e.paraUsuario=true;return e;}
@@ -1239,11 +1192,11 @@ html[lang="en-US"] .lic-idioma{display:block}
   if(enCurso||!actual)return;
   if(!nombreValido()){nombre.setCustomValidity(T('Escribe tu nombre completo, solo con letras.'));nombre.reportValidity();return;}
   if(!correo.checkValidity()){correo.reportValidity();return;}
-  if(!chk.checked)return;
+  if(!chk.checked||!chkDatos.checked)return;
   enCurso=true; actualizarBoton();
-  var et=btn.textContent; btn.textContent=T('Firmando…'); estado('');
+  var et=btn.textContent; btn.textContent=T('Registrando…'); estado('');
   fetch('/api/descarga',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-   recurso:actual.recurso, version:VERSION, nombre:nombreLimpio(), email:correo.value.trim(), acepta:true, seguimiento:seg.checked, origen:actual.seccion, sesion:sesion()
+   recurso:actual.recurso, version:VERSION, nombre:nombreLimpio(), email:correo.value.trim(), acepta:true, datos:true, seguimiento:seg.checked, origen:actual.seccion, sesion:sesion()
   })})
    .then(function(r){
     if(!r.ok)return errorDe(r,'No pudimos preparar la descarga. Inténtalo nuevamente en unos minutos.');
@@ -1268,7 +1221,7 @@ html[lang="en-US"] .lic-idioma{display:block}
  }
  bPdf.addEventListener('click',function(){
   pedir('/api/licencia',bPdf,'Preparando PDF…',function(r){
-   if(!r.ok)return errorDe(r,'No pudimos generar la licencia firmada. Inténtalo nuevamente.');
+   if(!r.ok)return errorDe(r,'No pudimos generar la constancia. Inténtalo nuevamente.');
    return r.blob().then(function(b){guardar(b,archivoDe(r,'Licencia_firmada_COGNI-move.pdf'));});
   });
  });
@@ -1276,7 +1229,7 @@ html[lang="en-US"] .lic-idioma{display:block}
   pedir('/api/licencia-correo',bEnviar,'Enviando…',function(r){
    return r.json().catch(function(){return{};}).then(function(j){
     if(!r.ok)throw fallo(j.error||'No pudimos enviar el correo. Inténtalo nuevamente en unos minutos.');
-    estado(j.mensaje||'Te enviamos una copia de la licencia firmada.',true); return 'enviado';
+    estado(j.mensaje||'Te enviamos una copia de la constancia.',true); return 'enviado';
    });
   });
  });
@@ -1309,7 +1262,7 @@ html[lang="en-US"] .lic-idioma{display:block}
   function encabezado(){
    fuente(7.5,false); col(C.gris);
    doc.text('Universidad Andrés Bello · Programa Cognición en Movimiento (COGNI-move)',ML,14);
-   doc.text('Licencia de uso del material · v'+VERSION,W-MR,14,{align:'right'});
+   doc.text('Términos y condiciones de descarga · v'+VERSION,W-MR,14,{align:'right'});
    doc.setDrawColor(C.linea[0],C.linea[1],C.linea[2]); doc.setLineWidth(0.3); doc.line(ML,17,W-MR,17);
   }
   function nuevaPagina(){var e={fs:est.fs,bold:est.bold,c:est.c};doc.addPage();encabezado();fuente(e.fs,e.bold);col(e.c);y=MT;}
@@ -1328,7 +1281,7 @@ html[lang="en-US"] .lic-idioma{display:block}
   /* Portada del documento */
   encabezado();
   fuente(7.5,true); col(C.azul);
-  doc.text('LICENCIA DE USUARIO FINAL',ML,y+2,{charSpace:0.4}); y+=7;
+  doc.text('TÉRMINOS Y CONDICIONES DE DESCARGA',ML,y+2,{charSpace:0.4}); y+=7;
   var art=dlg.querySelector('[data-lic-texto]');
   bloque(limpio(art.querySelector('h2')),{size:15,bold:true,color:C.navy,after:1});
   bloque(limpio(art.querySelector('.lic-sub')),{size:8.5,color:C.gris,after:3});
@@ -1338,9 +1291,9 @@ html[lang="en-US"] .lic-idioma{display:block}
   var fecha=ahora.toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric'});
   var hora=ahora.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false});
   var rec=actual?(actual.recurso+(actual.formato?' · '+actual.formato:'')):'Material del programa';
-  var nota=['Copia del texto de la licencia generada el '+fecha+', a las '+hora+' h, desde el sitio web del programa.',
+  var nota=['Copia de los términos y condiciones generada el '+fecha+', a las '+hora+' h, desde el sitio web del programa.',
             'Recurso: '+rec+'.',
-            'Copia sin firmar, solo para lectura. La copia firmada, con tu nombre y la fecha y hora de la firma, se emite al presionar “Firmar y descargar”.'];
+            'Copia sin firmar, solo para lectura. La constancia firmada, con tu nombre y la fecha y hora de la firma, se emite al presionar “Registrar mi descarga”. El material se distribuye bajo licencia CC BY-NC-SA 4.0: creativecommons.org/licenses/by-nc-sa/4.0/deed.es'];
   fuente(8.5,false);
   var nl=[]; nota.forEach(function(t){nl=nl.concat(doc.splitTextToSize(t,CW-10));});
   var bh=nl.length*lh(8.5)+7;
@@ -1404,15 +1357,15 @@ html[lang="en-US"] .lic-idioma{display:block}
    doc.text('Versión '+VERSION+' · noviembre de 2026 · Obra protegida por la Ley N° 17.336',ML,H-10);
    doc.text('Página '+p+' de '+n,W-MR,H-10,{align:'right'});
   }
-  doc.setProperties({title:'Licencia de uso del material descargable · Cognición en Movimiento',subject:'Licencia de usuario final, versión '+VERSION,author:'Universidad Andrés Bello',creator:'Sitio web Cognición en Movimiento'});
-  doc.save('Licencia_uso_material_Cognicion_en_Movimiento_v'+VERSION+'.pdf');
+  doc.setProperties({title:'Términos y condiciones de descarga · Cognición en Movimiento',subject:'Constancia electrónica de descarga, versión '+VERSION,author:'Universidad Andrés Bello',creator:'Sitio web Cognición en Movimiento'});
+  doc.save('Terminos_descarga_Cognicion_en_Movimiento_v'+VERSION+'.pdf');
  }
 
  function copiaTexto(){
   var t=dlg.querySelector('[data-lic-texto]').innerText.replace(/\n{3,}/g,'\n\n');
   var blob=new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'});
   var u=URL.createObjectURL(blob), a=document.createElement('a');
-  a.href=u; a.download='Licencia_uso_material_Cognicion_en_Movimiento_v'+VERSION+'.txt';
+  a.href=u; a.download='Terminos_descarga_Cognicion_en_Movimiento_v'+VERSION+'.txt';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(u);},1500);
  }

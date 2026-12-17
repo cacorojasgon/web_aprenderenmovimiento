@@ -209,6 +209,19 @@ async function externalizarScripts(html) {
   return html;
 }
 
+// ---------- 3a. Imágenes estáticas de src/img/ ----------
+// Se publican con huella (caché inmutable) y se reemplazan sus referencias '/img/<archivo>' en el HTML.
+async function publicarImagenes(html) {
+  for (const f of (await readdir(path.join(SRC, 'img')).catch(() => [])).sort()) {
+    const buf = await readFile(path.join(SRC, 'img', f));
+    const ext = path.extname(f);
+    const url = await escribir(path.join('assets', 'img', `${path.basename(f, ext)}.${hash(buf)}${ext}`), buf);
+    html = html.split(`"/img/${f}"`).join(`"${url}"`);
+  }
+  if (/"\/img\//.test(html)) errores.push('El HTML referencia una imagen de /img/ que no existe en src/img/');
+  return html;
+}
+
 // ---------- 3b. Idiomas ----------
 // Cada src/i18n/<idioma>.json se publica con huella y su ruta reemplaza '/i18n/<idioma>.json' en el HTML.
 // Un texto sin traducción no detiene el build: se muestra en español y se avisa aquí.
@@ -289,6 +302,7 @@ if (errores.length) {
 }
 let { html, reporte, ocurrencias, unicos } = await extraerRecursos(sinDescargables);
 html = await publicarIdiomas(html, fuente);
+html = await publicarImagenes(html);
 if (!html.includes('<!-- seo:jsonld -->')) errores.push('Falta la marca <!-- seo:jsonld --> en el <head> de src/index.html');
 html = html.replace('<!-- seo:jsonld -->', () => scriptJsonLd(jsonLd(fuente)));
 if (errores.length) {

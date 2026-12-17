@@ -1,8 +1,9 @@
-// Genera el PDF de la licencia firmada a partir del registro y del texto exacto de la versión
-// aceptada. Es determinista: el mismo registro produce siempre el mismo archivo, por lo que la
+// Genera el PDF firmado (licencia v1.0 o constancia de descarga v2.0) a partir del registro y del
+// texto exacto de la versión aceptada. Es determinista: el mismo registro produce siempre el mismo archivo, por lo que la
 // copia del panel /admin es idéntica a la que recibió la persona.
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { codigoVerificacion } from './firma.js';
+import { DOCUMENTOS, LICENCIA_CC } from './catalogo.js';
 
 const MM = 72 / 25.4;
 const W = 210 * MM, H = 297 * MM;
@@ -52,9 +53,11 @@ export function fechaChile(iso) {
 export async function pdfLicenciaFirmada(reg, recurso, licencia) {
   const doc = await PDFDocument.create({ updateMetadata: false });
   const fecha = new Date(reg.t);
-  doc.setTitle(`Licencia de uso firmada · ${win(reg.n)}`);
+  const D = DOCUMENTOS[reg.v] || DOCUMENTOS['1.0'];
+  const constancia = reg.v !== '1.0';
+  doc.setTitle(`${D.nombre} · ${win(reg.n)}`);
   doc.setAuthor('Universidad Andrés Bello');
-  doc.setSubject(`Licencia de usuario final, versión ${reg.v} · ID ${reg.id}`);
+  doc.setSubject(`${D.nombre}, versión ${reg.v} · ID ${reg.id}`);
   doc.setCreator('Sitio web Cognición en Movimiento');
   doc.setProducer('Cognición en Movimiento');
   doc.setCreationDate(fecha);
@@ -66,7 +69,7 @@ export async function pdfLicenciaFirmada(reg, recurso, licencia) {
   const lh = (fs) => fs * 1.42;
   function encabezado() {
     page.drawText(win('Universidad Andrés Bello · Programa Cognición en Movimiento (COGNI-move)'), { x: ML, y: H - 14 * MM, size: 7.5, font: F, color: C.gris });
-    const t = win(`Licencia de uso del material · v${reg.v} · Copia firmada`);
+    const t = win(`${D.nombre} · v${reg.v} · Copia firmada`);
     page.drawText(t, { x: W - MR - F.widthOfTextAtSize(t, 7.5), y: H - 14 * MM, size: 7.5, font: F, color: C.gris });
     page.drawLine({ start: { x: ML, y: H - 17 * MM }, end: { x: W - MR, y: H - 17 * MM }, thickness: 0.85, color: C.linea });
   }
@@ -94,7 +97,7 @@ export async function pdfLicenciaFirmada(reg, recurso, licencia) {
 
   nuevaPagina();
   const bloques = bloquesLicencia(licencia.HTML);
-  page.drawText('LICENCIA DE USUARIO FINAL · COPIA FIRMADA', { x: ML, y: y - 7.5, size: 7.5, font: FB, color: C.azul });
+  page.drawText(win(D.rotulo.toUpperCase()), { x: ML, y: y - 7.5, size: 7.5, font: FB, color: C.azul });
   y -= 20;
   const titulo = bloques.find((b) => b.tag === 'h2');
   const sub = bloques.find((b) => b.sub);
@@ -102,10 +105,24 @@ export async function pdfLicenciaFirmada(reg, recurso, licencia) {
   if (sub) bloque(sub.texto, { fs: 8.5, color: C.gris, despues: 8 });
 
   // Constancia de firma
-  const filas = [
+  const material = recurso ? `${recurso.nombre} (${recurso.formato})` : reg.r;
+  const filas = constancia ? [
     ['Firmante', reg.n],
     ['Correo electrónico', reg.m],
-    ['Recurso', recurso ? `${recurso.nombre} (${recurso.formato})` : reg.r],
+    ['Material', reg.rv ? `${material} · versión ${reg.rv}` : material],
+    ['Licencia del material', `${LICENCIA_CC.nombre} (${LICENCIA_CC.corto}) · ${LICENCIA_CC.url}`],
+    ['Versión de la constancia', reg.v],
+    ['Conocimiento de la licencia y aceptación de los términos', reg.tc ? 'Sí (requerido para la descarga directa)' : 'No registrado'],
+    ['Registro de nombre y correo para trazabilidad', reg.dt ? 'Autorizado (requerido para la descarga directa; revocable)' : 'No registrado'],
+    ['Contacto para medición de impacto', reg.sg ? 'Sí autoriza (opcional y revocable)' : 'No autoriza'],
+    ['Fecha y hora de la firma', `${fechaChile(reg.t)} (hora de Chile) · ${reg.t} UTC`],
+    ['Identificador', reg.id],
+    ['Huella SHA-256 del texto', reg.h],
+    ['Código de verificación', codigoVerificacion(reg.f)],
+  ] : [
+    ['Firmante', reg.n],
+    ['Correo electrónico', reg.m],
+    ['Recurso', material],
     ['Versión de la licencia', reg.v],
     ...(typeof reg.sg === 'boolean' ? [['Contacto para seguimiento', reg.sg ? 'Sí autoriza (consentimiento opcional y revocable)' : 'No autoriza']] : []),
     ['Fecha y hora de la firma', `${fechaChile(reg.t)} (hora de Chile) · ${reg.t} UTC`],
@@ -115,7 +132,9 @@ export async function pdfLicenciaFirmada(reg, recurso, licencia) {
   ];
   const fsC = 8.6, colEt = 44 * MM, anchoVal = CW - colEt - 8 * MM;
   const medidas = filas.map(([et, val]) => partir(val, et === 'Firmante' ? FB : F, fsC, anchoVal));
-  const nota = 'Firmada electrónicamente en el sitio web del programa al indicar nombre y correo, marcar la casilla de aceptación y presionar "Firmar y descargar", conforme a la Ley N° 19.799. La Universidad conserva un registro de igual contenido; el código de verificación permite comprobar la autenticidad de esta copia ante la Universidad.';
+  const rotulos = filas.map(([et]) => partir(et, FB, fsC, colEt - 4 * MM));
+  medidas.forEach((m, i) => { while (m.length < rotulos[i].length) m.push(''); });
+  const nota = D.nota;
   const notaL = partir(nota, F, 7.8, CW - 8 * MM);
   const altoCaja = 16 + medidas.reduce((s, l) => s + l.length * lh(fsC) + 2, 0) + 6 + notaL.length * lh(7.8) + 8;
   asegurar(altoCaja + 10);
@@ -123,10 +142,10 @@ export async function pdfLicenciaFirmada(reg, recurso, licencia) {
   page.drawRectangle({ x: ML, y: techo - altoCaja, width: CW, height: altoCaja, color: C.fondo });
   page.drawRectangle({ x: ML, y: techo - altoCaja, width: 1.4 * MM, height: altoCaja, color: C.verde });
   y -= 12;
-  page.drawText(win('CONSTANCIA DE ACEPTACIÓN Y FIRMA ELECTRÓNICA'), { x: ML + 5 * MM, y: y - 8, size: 8, font: FB, color: C.verde });
+  page.drawText(win(D.cajaTitulo.toUpperCase()), { x: ML + 5 * MM, y: y - 8, size: 8, font: FB, color: C.verde });
   y -= 16;
   filas.forEach(([et, val], i) => {
-    page.drawText(win(et), { x: ML + 5 * MM, y: y - fsC, size: fsC, font: FB, color: C.navy });
+    rotulos[i].forEach((l, j) => page.drawText(l, { x: ML + 5 * MM, y: y - fsC - j * lh(fsC), size: fsC, font: FB, color: C.navy }));
     medidas[i].forEach((l, j) => page.drawText(l, { x: ML + 5 * MM + colEt, y: y - fsC - j * lh(fsC), size: fsC, font: et === 'Firmante' ? FB : F, color: C.texto }));
     y -= medidas[i].length * lh(fsC) + 2;
   });
